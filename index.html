@@ -3,73 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CapaPlan PRO — Capaciteits- & Personeelsplanning</title>
+<title>Pleevy — Slim plannen, slim groeien</title>
 <style>
+/* ══════════════════════════════════════════════
+   CAPAPLAN PRO — Calendly-inspired Design System
+   ══════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 :root{
-  --bg:#f1f5f9;--white:#fff;--bd:rgba(0,0,0,.09);--bd2:rgba(0,0,0,.18);
-  --tx:#0f172a;--tx2:#475569;--tx3:#94a3b8;
-  --blue:#2563eb;--blue-l:#dbeafe;--blue-d:#1d4ed8;
-  --green:#16a34a;--green-l:#dcfce7;--green-d:#15803d;
-  --amber:#d97706;--amber-l:#fef3c7;
-  --red:#dc2626;--red-l:#fee2e2;
-  --purple:#7c3aed;--purple-l:#ede9fe;
-  --orange:#ea580c;--orange-l:#fff7ed;
-  --sidebar:220px;
+  /* Calendly palette */
+  --blue:#5B5EF5;
+  --blue-l:#EDEDFD;
+  --blue-d:#4346D4;
+  --blue-m:#8183F4;
+  --green:#00A878;
+  --green-l:#E6F7F3;
+  --green-d:#008060;
+  --amber:#F5A623;
+  --amber-l:#FEF6E8;
+  --red:#E5484D;
+  --red-l:#FDEEED;
+  --purple:#7C3AED;
+  --purple-l:#F0ECFF;
+  --orange:#F97316;
+  --orange-l:#FFF4EC;
+
+  /* Surface */
+  --bg:#F7F8FC;
+  --white:#FFFFFF;
+  --tx:#0E1117;
+  --tx2:#4A5568;
+  --tx3:#A0AEC0;
+  --bd:#E8ECF0;
+  --bd2:#CBD5E0;
+
+  /* Sidebar */
+  --sidebar:232px;
 }
-body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);font-size:13px;line-height:1.5}
+
+/* ── BASE ── */
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--tx);
+  font-size:13.5px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
 ::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:4px}
 
 /* ── LAYOUT ── */
 .app{display:flex;height:100vh;overflow:hidden}
-.sidebar{width:var(--sidebar);background:#0f172a;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
-.sb-logo{padding:16px 14px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:9px}
-.sb-logo-icon{width:34px;height:34px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex-shrink:0}
-.sb-logo-name{font-weight:800;font-size:14px;color:#f8fafc;letter-spacing:-.3px}
-.sb-logo-sub{font-size:10px;color:#64748b;font-weight:400}
-.sb-section{padding:10px 10px 4px;font-size:9px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.6px}
-.sb-item{display:flex;align-items:center;gap:9px;padding:7px 12px;cursor:pointer;color:#94a3b8;font-size:12px;font-weight:500;border-radius:7px;margin:1px 8px;transition:all .15s}
-.sb-item:hover{background:rgba(255,255,255,.06);color:#e2e8f0}
-.sb-item.on{background:#1e3a5f;color:#93c5fd;font-weight:600}
-.sb-item i{font-size:16px;width:18px;flex-shrink:0}
-.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px}
-.sb-divider{height:1px;background:rgba(255,255,255,.06);margin:8px 12px}
 
+/* ── SIDEBAR — Calendly: left white border accent, clean dark ── */
+.sidebar{
+  width:var(--sidebar);
+  background:#111827;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+  overflow-y:auto;
+  border-right:none;
+}
+.sb-logo{
+  padding:20px 18px 16px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;gap:11px
+}
+.sb-logo-icon{
+  width:36px;height:36px;
+  background:var(--blue);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;color:#fff;flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(0,107,255,.25);
+}
+.sb-logo-name{font-weight:800;font-size:14px;color:#F7FAFC;letter-spacing:-.3px}
+.sb-logo-sub{font-size:10px;color:#718096;font-weight:400}
+.sb-section{
+  padding:16px 18px 6px;
+  font-size:10px;font-weight:700;
+  color:#4A5568;
+  text-transform:uppercase;letter-spacing:.8px;
+}
+.sb-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 14px;
+  cursor:pointer;color:#9CA3AF;
+  font-size:13px;font-weight:500;
+  border-radius:8px;
+  margin:1px 10px;
+  transition:all .15s;
+}
+.sb-item:hover{background:rgba(255,255,255,.06);color:#E5E7EB}
+.sb-item.on{background:rgba(0,107,255,.15);color:#60A5FA;font-weight:600}
+.sb-item i{font-size:16px;width:20px;flex-shrink:0;opacity:.8}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px}
+.sb-divider{height:1px;background:rgba(255,255,255,.05);margin:8px 18px}
+
+/* ── MAIN / TOPBAR ── */
 .main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
-.topbar{height:46px;background:var(--white);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 16px;gap:10px;flex-shrink:0}
-.tb-title{font-size:15px;font-weight:700;flex:1}
-.tb-sub{font-size:11px;color:var(--tx3);font-weight:400;margin-left:6px}
-.live{display:flex;align-items:center;gap:4px;font-size:10px;color:#4ade80}
-.live-dot{width:5px;height:5px;border-radius:50%;background:#4ade80;animation:blink 2s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
-.clk{font-size:11px;color:#64748b;font-variant-numeric:tabular-nums;flex-shrink:0}
-.content{flex:1;overflow-y:auto;padding:14px}
+.topbar{
+  height:52px;
+  background:#fff;
+  border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;
+  padding:0 20px;gap:12px;flex-shrink:0;
+}
+.tb-title{font-size:15px;font-weight:700;flex:1;color:var(--tx)}
+.tb-sub{font-size:11px;color:var(--tx3);margin-left:6px}
+.live{display:flex;align-items:center;gap:4px;font-size:10px;color:#38A169}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#38A169;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.clk{font-size:11px;color:var(--tx3);font-variant-numeric:tabular-nums;flex-shrink:0}
+.content{flex:1;overflow-y:auto;padding:20px}
 
-/* ── BUTTONS ── */
-.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .15s;white-space:nowrap}
-.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-d)}
-.btn-secondary{background:var(--white);color:var(--tx);border:1px solid var(--bd2)}.btn-secondary:hover{background:var(--bg)}
-.btn-success{background:var(--green);color:#fff}.btn-success:hover{background:var(--green-d)}
+/* ── BUTTONS — Calendly style ── */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;
+  border-radius:8px;
+  font-size:13px;font-weight:600;
+  cursor:pointer;border:none;
+  transition:all .15s;white-space:nowrap;
+  font-family:inherit;
+}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 1px 3px rgba(0,107,255,.3)}
+.btn-primary:hover{background:var(--blue-d);box-shadow:0 2px 8px rgba(0,107,255,.35);transform:translateY(-1px)}
+.btn-secondary{background:#fff;color:var(--tx);border:1.5px solid var(--bd2)}
+.btn-secondary:hover{background:var(--bg);border-color:var(--blue);color:var(--blue)}
+.btn-success{background:var(--green);color:#fff}
+.btn-success:hover{background:var(--green-d)}
 .btn-danger{background:var(--red);color:#fff}
-.btn-ghost{background:none;color:var(--tx2);border:1px solid var(--bd)}.btn-ghost:hover{background:var(--bg)}
-.btn-orange{background:var(--orange-l);color:var(--orange);border:1px solid #fed7aa}.btn-orange:hover{background:#ffedd5}
-.btn-sm{padding:4px 9px;font-size:11px}
-.btn-icon{padding:5px;border-radius:6px;background:none;border:1px solid var(--bd);cursor:pointer;color:var(--tx2);display:flex;align-items:center;transition:all .15s}.btn-icon:hover{background:var(--bg)}
+.btn-ghost{background:none;color:var(--tx2);border:1.5px solid var(--bd)}
+.btn-ghost:hover{background:var(--bg);border-color:var(--bd2)}
+.btn-orange{background:var(--orange-l);color:var(--orange);border:1.5px solid #fed7aa}
+.btn-orange:hover{background:#ffedd5}
+.btn-sm{padding:5px 11px;font-size:11px;border-radius:6px}
+.btn-icon{padding:6px;border-radius:7px;background:none;border:1.5px solid var(--bd);cursor:pointer;color:var(--tx2);display:flex;align-items:center;transition:all .15s}
+.btn-icon:hover{background:var(--bg);border-color:var(--blue)}
 
-/* ── CARDS / PANELS ── */
-.card{background:var(--white);border:0.5px solid var(--bd);border-radius:10px;overflow:hidden}
-.card-hdr{padding:10px 13px;border-bottom:0.5px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
-.card-title{font-size:12px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:6px}
-.card-body{padding:12px 13px}
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.card-hdr{
+  padding:14px 18px;
+  border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;flex-shrink:0;
+  background:#fff;
+}
+.card-title{font-size:13px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:7px}
+.card-body{padding:16px 18px}
 
-/* ── TAGS / BADGES ── */
-.tag{display:inline-flex;align-items:center;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:700}
+/* ── TAGS ── */
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:-.01em}
 .tag-green{background:var(--green-l);color:var(--green-d)}
 .tag-amber{background:var(--amber-l);color:var(--amber)}
 .tag-red{background:var(--red-l);color:var(--red)}
 .tag-blue{background:var(--blue-l);color:var(--blue-d)}
-.tag-gray{background:#f1f5f9;color:var(--tx2)}
+.tag-gray{background:#F1F5F9;color:var(--tx2)}
 .tag-purple{background:var(--purple-l);color:var(--purple)}
 .tag-orange{background:var(--orange-l);color:var(--orange)}
 
@@ -77,480 +173,330 @@ body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:v
 .dot-g{background:var(--green)}.dot-a{background:var(--amber)}.dot-r{background:var(--red)}.dot-b{background:var(--blue)}
 
 /* ── FORMS ── */
-.fgroup{margin-bottom:11px}
-.flabel{display:block;font-size:10px;font-weight:700;color:var(--tx2);margin-bottom:3px;text-transform:uppercase;letter-spacing:.3px}
-.finput,.fselect,.ftextarea{width:100%;padding:7px 10px;border-radius:7px;border:1.5px solid var(--bd2);font-size:12px;background:var(--white);color:var(--tx);outline:none;transition:border-color .15s;font-family:inherit}
-.finput:focus,.fselect:focus,.ftextarea:focus{border-color:var(--blue)}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fgroup{margin-bottom:14px}
+.flabel{display:block;font-size:11px;font-weight:600;color:var(--tx2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
+.finput,.fselect,.ftextarea{
+  width:100%;padding:9px 12px;
+  border-radius:8px;border:1.5px solid var(--bd2);
+  font-size:13px;background:#fff;color:var(--tx);
+  outline:none;transition:all .15s;font-family:inherit;
+}
+.finput:focus,.fselect:focus,.ftextarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(0,107,255,.1);
+}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 /* ── TABLES ── */
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
-th{padding:8px 10px;text-align:left;font-size:10px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.4px;background:#f8fafc;border-bottom:1px solid var(--bd)}
-td{padding:9px 10px;border-bottom:0.5px solid var(--bd);font-size:12px;vertical-align:middle}
+th{
+  padding:10px 14px;text-align:left;
+  font-size:11px;font-weight:700;color:var(--tx2);
+  text-transform:uppercase;letter-spacing:.4px;
+  background:#f7f8fc;border-bottom:2px solid var(--bd);
+}
+td{padding:10px 14px;border-bottom:1px solid var(--bd);font-size:13px;vertical-align:middle}
 tr:last-child td{border-bottom:none}
-tr:hover td{background:#f8fafc}
+tr:hover td{background:#f7f8fc}
 
 /* ── MODAL ── */
-.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:500;display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(2px)}
-.modal-box{background:var(--white);border-radius:14px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.modal-hdr{padding:16px 18px 12px;border-bottom:0.5px solid var(--bd);display:flex;align-items:center;gap:9px}
-.modal-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.modal-title{font-size:14px;font-weight:800;flex:1}
-.modal-x{background:none;border:none;cursor:pointer;color:var(--tx3);font-size:19px;line-height:1}
+.modal-bg{position:fixed;inset:0;background:rgba(14,17,23,.45);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.modal-box{background:#fff;border-radius:16px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.2)}
+.modal-hdr{padding:20px 22px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px}
+.modal-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.modal-title{font-size:16px;font-weight:800;flex:1;letter-spacing:-.02em}
+.modal-x{background:none;border:none;cursor:pointer;color:var(--tx3);font-size:20px;line-height:1;transition:color .15s}
 .modal-x:hover{color:var(--tx)}
-.modal-body{padding:16px 18px}
-.modal-footer{padding:12px 18px;border-top:0.5px solid var(--bd);display:flex;gap:7px;justify-content:flex-end;background:#f8fafc;border-radius:0 0 14px 14px}
+.modal-body{padding:20px 22px}
+.modal-footer{padding:14px 22px;border-top:1px solid var(--bd);display:flex;gap:8px;justify-content:flex-end;background:#f7f8fc;border-radius:0 0 16px 16px}
 
 /* ── PAGES ── */
 .page{display:none}.page.on{display:block}
 
 /* ── KPI ROW ── */
-.kpi-row{display:grid;gap:9px;margin-bottom:13px}
-.kpi-card{background:var(--white);border:0.5px solid var(--bd);border-radius:9px;padding:11px 13px;display:flex;align-items:center;gap:10px}
-.kpi-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
-.kpi-val{font-size:21px;font-weight:800;line-height:1;margin-bottom:1px}
-.kpi-lbl{font-size:10px;color:var(--tx3);font-weight:500}
+.kpi-row{display:grid;gap:10px;margin-bottom:16px}
+.kpi-card{
+  background:#fff;border:1px solid var(--bd);border-radius:12px;
+  padding:16px 18px;display:flex;align-items:center;gap:12px;
+  transition:all .2s;
+}
+.kpi-card:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(0,107,255,.08);transform:translateY(-1px)}
+.kpi-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.kpi-val{font-size:24px;font-weight:800;line-height:1;margin-bottom:2px;letter-spacing:-.02em}
+.kpi-lbl{font-size:11px;color:var(--tx3);font-weight:500}
 .kval-g{color:var(--green)}.kval-a{color:var(--amber)}.kval-r{color:var(--red)}.kval-b{color:var(--blue)}
 
-/* ── DATE BAR ── */
-.datebar{background:#1e293b;padding:4px 14px;display:flex;align-items:center;gap:5px;flex-shrink:0;overflow-x:auto}
-.daylbl{font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.5px;flex-shrink:0}
-.daybtn{display:flex;flex-direction:column;align-items:center;padding:3px 8px;border-radius:6px;cursor:pointer;border:1.5px solid transparent;flex-shrink:0;min-width:44px;background:none;transition:all .15s}
-.daybtn:hover{background:#334155}
-.daybtn.on{background:var(--blue);border-color:#3b82f6}
-.daybtn .dn{font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase}
-.daybtn .dd{font-size:13px;font-weight:800;color:#e2e8f0;line-height:1.1}
-.daybtn .dc{font-size:9px;margin-top:1px}
-.daybtn.on .dn,.daybtn.on .dd,.daybtn.on .dc{color:#fff}
-.dc-g{color:#4ade80}.dc-a{color:#fbbf24}.dc-r{color:#f87171}
+/* ── OPENINGSTIJDEN ── */
+.ot-table{min-width:900px}
+.ot-hdr-row,.ot-store-row{display:grid;border-bottom:1px solid var(--bd)}
+.ot-day-hdr,.ot-store-hdr{padding:10px 8px;font-size:11px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.4px;background:#f7f8fa}
+.ot-store-hdr{text-align:left}
+.ot-store-name-cell{padding:12px 14px;display:flex;align-items:center;gap:10px;background:#fff}
+.ot-day-cell{padding:8px 6px;border-left:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff}
+.ot-day-cell.ot-closed{background:#f7f8fa}
+.ot-toggle{width:34px;height:20px;border-radius:10px;background:#e2e8f0;cursor:pointer;position:relative;flex-shrink:0;transition:background .2s}
+.ot-toggle.on{background:var(--blue)}
+.ot-trk{position:absolute;inset:0;border-radius:10px}
+.ot-tmb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.ot-toggle.on .ot-tmb{transform:translateX(14px)}
+.ot-time-wrap{display:flex;align-items:center;gap:3px;flex-wrap:wrap;justify-content:center}
+.ot-time-lbl{font-size:9px;color:var(--tx3);font-weight:600}
+.ot-time-inp{width:68px;padding:3px 5px;border-radius:6px;border:1px solid var(--bd2);font-size:11px;text-align:center;font-family:inherit;color:var(--tx);background:#fff}
+.ot-time-inp:focus{outline:none;border-color:var(--blue)}
 
-/* ── STORE CARDS ── */
-.store-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.store-card{background:var(--white);border:1.5px solid var(--bd);border-radius:10px;padding:12px 13px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden}
-.store-card:hover{border-color:var(--blue);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+/* ── BLAUWDRUK ── */
+.bp-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:16px}
+.bp-store-pill{padding:10px 14px;border-radius:12px;border:1.5px solid var(--bd);cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .15s;background:#fff}
+.bp-store-pill:hover{border-color:var(--blue);background:var(--blue-l)}
+.bp-store-pill.on{border-color:var(--blue);background:var(--blue-l)}
+.bp-editor{background:#fff;border-radius:14px;border:1.5px solid var(--bd);overflow:hidden;margin-top:14px}
+.bp-ed-top{padding:14px 18px;border-bottom:1.5px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bp-ed-name{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.bp-ed-sub{font-size:11px;color:var(--tx2);margin-top:2px}
+.bp-grid{overflow-x:auto}
+.bp-grid-hdr-row,.bp-grid-data-row{display:grid;border-bottom:1px solid var(--bd)}
+.bp-grid-hdr-row{background:#f7f8fa}
+.bp-day-hdr{padding:8px 6px;text-align:center;font-size:11px;font-weight:700;color:var(--tx2)}
+.bp-row-lbl{padding:10px 14px;font-size:11px;font-weight:700;color:var(--tx2);display:flex;flex-direction:column;gap:2px;background:#f7f8fa}
+.bp-row-lbl small{font-size:9px;font-weight:400;color:var(--tx3);text-transform:uppercase;letter-spacing:.3px}
+.bp-cell{padding:8px 5px;border-left:1px solid var(--bd);display:flex;align-items:center;justify-content:center;background:#fff}
+.bp-cell.bp-closed{background:#f7f8fa}
+.bp-ctr{display:flex;align-items:center;gap:4px}
+.bp-ctr-btn{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--bd2);background:none;cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--tx2);transition:all .15s;font-family:inherit}
+.bp-ctr-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.bp-ctr-val{width:32px;text-align:center;border:none;font-size:14px;font-weight:800;background:none;color:var(--tx);font-family:inherit}
+.bp-note-badge{display:inline-flex;align-items:center;gap:3px;font-size:9px;padding:1px 5px;background:var(--amber-l);color:var(--amber);border-radius:4px;font-weight:700}
+.bp-wday-editbtn{width:100%;padding:4px 0;border-radius:7px;border:1.5px dashed var(--bd);background:none;cursor:pointer;font-size:10.5px;color:var(--tx3);margin-top:6px;transition:all .13s;font-family:inherit;font-weight:600}
+.bp-wday-editbtn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-l)}
+.bp-ov-info{background:#f7f8fa;border-radius:9px;padding:10px 13px;margin-bottom:14px;font-size:12px;color:var(--tx2);border:1px solid var(--bd)}
+
+/* ── PLANNING GRID ── */
+.plan-wrap{display:flex;gap:12px;align-items:flex-start}
+.plan-main{flex:1;min-width:0}
+.pg-table{width:100%;border-collapse:collapse;min-width:600px}
+.pg-th{padding:8px 10px;text-align:center;font-size:11px;font-weight:700;color:var(--tx2);background:#f7f8fa;border:1px solid var(--bd);text-transform:uppercase;letter-spacing:.3px}
+.pg-th.store-col{text-align:left;min-width:120px;position:sticky;left:0;background:#f7f8fa;z-index:2}
+.pg-td{padding:5px 6px;border:1px solid var(--bd);vertical-align:top;min-width:80px;background:#fff}
+.pg-td.sname-cell{background:#fff;position:sticky;left:0;z-index:1;font-weight:700;font-size:12px;vertical-align:middle;padding:8px 12px}
+.cell-slot{font-size:10px;padding:3px 6px;border-radius:6px;margin:1px 0;display:flex;align-items:center;gap:3px;cursor:pointer;transition:all .1s}
+.cell-slot:hover{opacity:.8}
+.cs-blue{background:#dbeafe;color:#1e40af}
+.cs-green{background:#dcfce7;color:#15803d}
+.cs-gray{background:#f1f5f9;color:var(--tx3);border:1px dashed var(--bd2)}
+.plan-adv-panel{width:210px;flex-shrink:0}
+.pa-card{background:#fff;border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.pa-item{padding:8px 12px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:all .12s;border-bottom:1px solid var(--bd)}
+.pa-item:last-child{border-bottom:none}
+.pa-item:hover{background:#f7f8fa}
+.pa-item.dragging{opacity:.5;background:var(--blue-l)}
+
+/* ── STORE CARD GRID (WINKELS PAGE) ── */
+.store-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.store-card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.store-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,107,255,.1)}
 .store-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
 .store-card.sc-g::before{background:var(--green)}
 .store-card.sc-a::before{background:var(--amber)}
 .store-card.sc-r::before{background:var(--red)}
-.sc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
-.sc-name{font-size:13px;font-weight:700}
-.sc-days{display:flex;gap:3px;margin-bottom:7px}
-.day-pip{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff}
+.sc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sc-name{font-size:14px;font-weight:700;color:var(--tx)}
+.sc-days{display:flex;gap:4px;margin-bottom:8px}
+.day-pip{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff}
 .dp-g{background:var(--green)}.dp-a{background:var(--amber)}.dp-r{background:var(--red)}.dp-n{background:#e2e8f0;color:var(--tx3)}
-.sc-footer{padding-top:7px;border-top:0.5px solid var(--bd);font-size:10px;color:var(--tx3);display:flex;justify-content:space-between;align-items:center}
+.sc-footer{padding-top:8px;border-top:1px solid var(--bd);font-size:11px;color:var(--tx2);display:flex;justify-content:space-between;align-items:center}
 
-/* ── PLANNING GRID ── */
-.plan-wrap{display:flex;gap:10px;align-items:flex-start}
-.plan-main{flex:1;min-width:0}
-.pg-table{width:100%;border-collapse:collapse;min-width:600px}
-.pg-th{padding:7px 9px;text-align:center;font-size:10px;font-weight:700;color:var(--tx2);background:#f8fafc;border:0.5px solid var(--bd)}
-.pg-th.store-col{text-align:left;min-width:120px;position:sticky;left:0;background:#f8fafc;z-index:2}
-.pg-td{padding:5px 6px;border:0.5px solid var(--bd);vertical-align:top;min-width:80px}
-.pg-td.sname-cell{background:var(--white);position:sticky;left:0;z-index:1;font-weight:600;font-size:12px;vertical-align:middle;padding:8px 10px}
-.pg-cell{border-radius:5px;padding:5px 6px;font-size:10px;cursor:pointer;transition:all .12s;min-height:48px}
-.pg-cell.g{background:var(--green-l);border:0.5px solid #86efac}
-.pg-cell.a{background:var(--amber-l);border:0.5px solid #fde68a}
-.pg-cell.r{background:var(--red-l);border:0.5px solid #fca5a5}
-.pg-cell.e{background:#f8fafc;border:0.5px dashed var(--bd2)}
-.pg-cell:hover{opacity:.85}
-.cell-staff{font-weight:700;font-size:11px;margin-bottom:2px}
-.cell-names{font-size:9px;color:var(--tx2);line-height:1.4}
-.drag-over{outline:2px dashed var(--blue)!important;background:var(--blue-l)!important}
-
-/* ── ADV PANEL ── */
-.adv-panel{width:210px;background:var(--white);border:0.5px solid var(--bd);border-radius:10px;flex-shrink:0;max-height:calc(100vh - 110px);overflow-y:auto}
-.adv-panel-hdr{padding:9px 12px;border-bottom:0.5px solid var(--bd);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--white);z-index:1}
-.adv-item{padding:8px 11px;border-bottom:0.5px solid var(--bd);cursor:grab;display:flex;align-items:center;gap:7px;transition:background .12s}
-.adv-item:hover{background:#f8fafc}
-.adv-item:last-child{border-bottom:none}
-.ava{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;color:#fff}
-.adv-name-t{font-size:11px;font-weight:600}
-.adv-status-t{font-size:10px}
-.adv-filter{padding:6px 10px;border-bottom:0.5px solid var(--bd);display:flex;gap:3px;flex-wrap:wrap}
-.fbtn{padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600;cursor:pointer;border:0.5px solid var(--bd);background:var(--white);color:var(--tx2);transition:all .12s}
-.fbtn.on,.fbtn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
-
-/* ── SLOT ROWS ── */
-.slot-row{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:6px;border:0.5px solid var(--bd);margin-bottom:4px;background:#f8fafc}
-.slot-time{font-size:11px;font-weight:700;width:78px;flex-shrink:0}
-.slot-who{font-size:11px;color:var(--tx2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.spill{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:700}
-.spill-bezet{background:var(--blue-l);color:var(--blue-d)}
-.spill-vrij{background:var(--green-l);color:var(--green-d)}
-.spill-dubbel{background:var(--amber-l);color:var(--amber)}
-
-/* ── PC SEARCH ── */
-.pc-bar{padding:7px 10px;border-bottom:0.5px solid var(--bd);background:#f8fafc;flex-shrink:0}
-.pc-inp{width:100%;padding:6px 9px;border-radius:6px;border:1.5px solid var(--bd2);font-size:12px;font-family:monospace;outline:none;transition:border-color .15s;background:var(--white);color:var(--tx)}
-.pc-inp:focus,.pc-inp.active{border-color:var(--blue);background:#eff6ff}
-.pc-hint{font-size:10px;margin-top:2px;height:13px;color:var(--tx3)}
+/* ── POSTCODEFILTER ── */
+.pc-bar{padding:12px 14px;border-bottom:1px solid var(--bd);background:#fff}
+.pc-inp{width:100%;padding:9px 12px;border-radius:8px;border:1.5px solid var(--bd2);font-size:13px;font-weight:500;outline:none;transition:all .2s;font-family:inherit;color:var(--tx);background:#fff}
+.pc-inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,107,255,.1)}
+.pc-inp.active{border-color:var(--green);background:#f0fdf4}
+.pc-hint{font-size:11px;margin-top:4px;min-height:14px;font-weight:500;color:var(--tx3)}
 .pc-hint.ok{color:var(--green)}
+.dist-pill{font-size:10px;font-weight:700;background:#f1f5f9;color:var(--tx2);padding:2px 7px;border-radius:20px}
+.rank-badge{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0}
 
-/* ── TYPE TOGGLE ── */
-.type-toggle{display:flex;gap:4px;padding:6px 8px;border-bottom:0.5px solid var(--bd);flex-shrink:0;background:#f8fafc}
-.ttype{flex:1;padding:5px 0;border-radius:6px;border:1.5px solid var(--bd2);font-size:11px;font-weight:700;cursor:pointer;text-align:center;background:var(--white);color:var(--tx2);transition:all .15s}
-.ttype.on.winkel{border-color:var(--blue);background:#eff6ff;color:var(--blue)}
-.ttype.on.thuis{border-color:var(--purple);background:#f5f3ff;color:var(--purple)}
+/* ── BELTEAM ── */
+.slot-row{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);margin-bottom:6px;background:#fff;transition:all .15s}
+.slot-row:hover{border-color:var(--blue);box-shadow:0 2px 8px rgba(0,107,255,.08)}
+.slot-time{font-size:11px;font-weight:700;width:80px;flex-shrink:0;padding-top:2px;color:var(--tx2)}
+.slot-who{font-size:13px;font-weight:600;color:var(--tx)}
+.spill{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:700;flex-shrink:0}
+.spill-bezet{background:#dbeafe;color:#1d4ed8}
+.spill-vrij{background:#f0fdf4;color:#15803d}
+.thuis-card{padding:10px 12px;border-radius:10px;border:1px solid var(--bd);margin-bottom:6px;cursor:pointer;background:#fff;transition:all .15s}
+.thuis-card:hover,.thuis-card.on{border-color:var(--blue);background:var(--blue-l)}
+.vol-banner{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px}
 
-/* ── AVAIL GRID ── */
-.avail-grid{display:flex;gap:5px;flex-wrap:wrap}
-.avail-day{width:34px;height:34px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--bd);font-size:10px;font-weight:700;transition:all .15s;user-select:none}
-.avail-day.on{background:var(--green-l);border-color:var(--green);color:var(--green-d)}
-.avail-day.off{background:#f8fafc;border-color:var(--bd);color:var(--tx3)}
+/* ── ADVISEURS ── */
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.adv-card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;cursor:pointer;transition:all .2s}
+.adv-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,107,255,.1)}
+.adv-hm{height:4px;border-radius:2px;margin-top:8px;background:#e2e8f0}
+.adv-hm-fill{height:100%;border-radius:2px;background:var(--blue)}
+.ava{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;letter-spacing:-.5px}
+.ttype{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--bd);background:#fff;color:var(--tx2);transition:all .15s}
+.ttype.on.winkel{background:var(--blue-l);color:var(--blue);border-color:#93c5fd}
+.ttype.on.thuis{background:#f0fdf4;color:var(--green);border-color:#86efac}
 
-/* ── THUIS ADV CARD ── */
-.thuis-card{padding:8px 9px;border-radius:7px;border:0.5px solid var(--bd);margin-bottom:5px;cursor:pointer;transition:all .12s}
-.thuis-card:hover,.thuis-card.on{border-color:var(--purple);background:#f5f3ff}
+/* ── MGMT ── */
+.mgmt-section{margin-bottom:20px}
+.mgmt-hdr{font-size:13px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--bd)}
 
-/* ── VOL BANNER ── */
-.vol-banner{background:linear-gradient(135deg,#fffbeb,#fff7ed);border:0.5px solid #fbbf24;border-radius:8px;padding:10px 11px;margin-bottom:8px}
+/* ── KAART ── */
+.travel-row{cursor:pointer;transition:background .1s}
+.travel-row:hover td{background:#f7f8fa}
 
-/* ── TOAST / NOTIF ── */
-.notif-stack{position:fixed;bottom:16px;right:16px;z-index:999;display:flex;flex-direction:column;gap:6px;pointer-events:none}
-.notif{background:var(--white);border:0.5px solid var(--bd);border-radius:9px;padding:10px 13px;font-size:12px;display:flex;align-items:center;gap:8px;animation:slideIn .25s ease;pointer-events:all;min-width:220px;max-width:340px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-@keyframes slideIn{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
-
-/* ── PROGRESS BAR ── */
-.prog-bar{height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
-.prog-fill{height:100%;border-radius:3px;transition:width .4s}
-
-/* ── TABS ── */
-.tabs{display:flex;border-bottom:1px solid var(--bd);margin-bottom:13px;gap:1px}
-.tab{padding:7px 14px;cursor:pointer;font-size:12px;font-weight:500;color:var(--tx2);border-bottom:2px solid transparent;transition:all .15s}
-.tab:hover{color:var(--tx)}
-.tab.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}
-
-/* ── SIGNALS ── */
-.signal-item{display:flex;gap:9px;padding:9px 0;border-bottom:0.5px solid var(--bd);align-items:flex-start}
-.signal-item:last-child{border-bottom:none}
-
-/* ── RANK BADGE ── */
-.rank-badge{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#fff;flex-shrink:0}
-.dist-pill{font-size:9px;padding:1px 5px;border-radius:3px;background:var(--blue-l);color:var(--blue-d);font-weight:700}
-
-/* ══ OPENINGSTIJDEN ══ */
-.ot-grid{display:grid;grid-template-columns:190px repeat(7,1fr)}
-.ot-store-cell{padding:10px 13px;border-right:1px solid var(--bd);border-top:1px solid var(--bd);display:flex;align-items:center;gap:9px;background:var(--white)}
-.ot-day-cell{padding:9px 8px;border-right:1px solid var(--bd);border-top:1px solid var(--bd);background:var(--white);display:flex;flex-direction:column;gap:6px}
-.ot-day-cell.closed-day{background:#FAFBFC}
-.ot-day-cell:last-child{border-right:none}
-.toggle-sw{position:relative;width:36px;height:19px;cursor:pointer;flex-shrink:0;display:inline-block}
-.toggle-sw .trk{position:absolute;inset:0;border-radius:10px;background:#D1D5E0;transition:background .2s}
-.toggle-sw .thmb{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
-.toggle-sw.on .trk{background:var(--green)}
-.toggle-sw.on .thmb{transform:translateX(17px)}
-.t-inp{width:100%;padding:4px 6px;border-radius:6px;border:1.5px solid var(--bd2);font-size:11px;font-weight:600;color:var(--tx);outline:none;text-align:center;font-family:var(--font)}
-.t-inp:focus{border-color:var(--blue)}
-/* ══ BLAUWDRUK ══ */
-.bp-wrap{display:grid;grid-template-columns:250px 1fr;gap:14px;align-items:start}
-.sp-list{background:var(--white);border:1px solid var(--bd);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
-.sp-hdr{padding:12px 15px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff}
-.sp-hdr-title{font-size:13px;font-weight:800}
-.sp-hdr-sub{font-size:11px;opacity:.8;margin-top:1px}
-.sp-item{display:flex;align-items:center;gap:9px;padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--bd);transition:all .12s}
-.sp-item:last-child{border-bottom:none}
-.sp-item:hover{background:var(--blue-l)}
-.sp-item.on{background:var(--blue-l);border-left:3px solid var(--blue);padding-left:11px}
-.sp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.sp-name{font-size:12.5px;font-weight:700;flex:1;color:var(--tx)}
-.sp-days-lbl{font-size:10px;color:var(--tx3)}
-.bp-editor{background:var(--white);border:1px solid var(--bd);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
-.bp-editor-top{padding:13px 17px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;background:var(--bg)}
-.bp-grid-hdr{display:grid;grid-template-columns:100px repeat(7,1fr);background:var(--bg);border-bottom:1px solid var(--bd)}
-.bp-grid-row{display:grid;grid-template-columns:100px repeat(7,1fr);border-bottom:1px solid var(--bd)}
-.bp-grid-row:last-child{border-bottom:none}
-.bp-row-lbl{padding:9px 11px;font-size:11px;font-weight:700;color:var(--tx2);background:var(--bg);border-right:1px solid var(--bd);display:flex;align-items:center}
-.bp-day-col{padding:7px 6px;border-right:1px solid var(--bd);display:flex;align-items:center;justify-content:center}
-.bp-day-col:last-child{border-right:none}
-.bp-day-col.closed{background:#F9FAFB}
-.ctr{display:flex;align-items:center;gap:4px}
-.ctr-btn{width:22px;height:22px;border-radius:5px;border:1.5px solid var(--bd2);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--tx2);line-height:1;transition:all .12s;font-family:var(--font)}
-.ctr-btn:hover{background:var(--blue-l);border-color:var(--blue);color:var(--blue)}
-.ctr-val{width:30px;height:26px;border:1.5px solid var(--bd2);border-radius:6px;text-align:center;font-size:12.5px;font-weight:700;color:var(--tx);outline:none;font-family:var(--font)}
-.ctr-val:focus{border-color:var(--blue)}
-/* ══ WEEK OVERZICHT ══ */
-.wov-wrap{background:var(--bg);border-top:1px solid var(--bd);padding:14px 17px}
-.wov-title{font-size:12px;font-weight:700;color:var(--tx2);margin-bottom:10px;display:flex;align-items:center;gap:7px}
-.wov-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.wov-day{border-radius:10px;border:1.5px solid var(--bd);background:var(--white);overflow:hidden;transition:border-color .15s}
-.wov-day:hover{border-color:var(--blue);box-shadow:var(--shadow)}
-.wov-day.today{border-color:var(--blue)}
-.wov-day-hdr{padding:6px 9px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd)}
-.wov-day-hdr.today-hdr{background:var(--blue-l)}
-.wov-day-name{font-size:10px;font-weight:800;color:var(--tx2);text-transform:uppercase;letter-spacing:.4px}
-.wov-day-date{font-size:9px;color:var(--tx3)}
-.wov-body{padding:7px 9px}
-.wov-status{border-radius:5px;padding:4px 7px;font-size:10px;font-weight:700;text-align:center;margin:3px 0}
-.wov-stat-g{background:var(--green-l);color:var(--green-d)}
-.wov-stat-a{background:var(--amber-l);color:var(--amber)}
-.wov-stat-r{background:var(--red-l);color:var(--red)}
-.wov-stat-c{background:var(--bg);color:var(--tx3)}
-.wov-row{display:flex;align-items:center;justify-content:space-between;padding:1px 0;font-size:10px;color:var(--tx2)}
-.wov-row strong{color:var(--tx)}
-.wov-edit-btn{width:100%;padding:4px 0;border-radius:6px;border:1.5px dashed var(--bd2);background:none;cursor:pointer;font-size:10px;color:var(--tx3);margin-top:5px;transition:all .12s;font-family:var(--font);font-weight:600}
-.wov-edit-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-l)}
-
-
-/* ═══ CALENDLY-STYLE OPENINGSTIJDEN + BLAUWDRUK ═══ */
-:root{
-  --cal-blue:#635BFF;--cal-blue-l:#EEF0FF;--cal-green:#0EB67B;--cal-green-l:#E6FAF4;
-  --cal-amber:#F5A623;--cal-amber-l:#FEF5E7;--cal-red:#E54646;--cal-red-l:#FEF1F1;
-  --cal-purple:#8B5CF6;--cal-purple-l:#F3EFFF;--cal-teal:#0EA5E9;
-  --cal-bd:#E5E9F2;--cal-bg:#F7F8FC;--cal-tx:#1A1F36;--cal-tx2:#4F566B;--cal-tx3:#A3ACB9;
-}
-/* toggle */
-.ot-toggle{position:relative;width:38px;height:21px;cursor:pointer;flex-shrink:0;display:inline-block}
-.ot-toggle .ot-trk{position:absolute;inset:0;border-radius:11px;background:#D1D5E0;transition:background .2s}
-.ot-toggle .ot-tmb{position:absolute;top:2.5px;left:2.5px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
-.ot-toggle.on .ot-trk{background:var(--cal-green)}
-.ot-toggle.on .ot-tmb{transform:translateX(17px)}
-/* OT table */
-.ot-table{width:100%;background:#fff;border:1px solid var(--cal-bd);border-radius:13px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07)}
-.ot-hdr-row{display:grid;border-bottom:1.5px solid var(--cal-bd);background:var(--cal-bg)}
-.ot-store-hdr{padding:10px 14px;font-size:10px;font-weight:700;color:var(--cal-tx3);text-transform:uppercase;letter-spacing:.6px;border-right:1px solid var(--cal-bd)}
-.ot-day-hdr{padding:10px 8px;text-align:center;font-size:10px;font-weight:700;color:var(--cal-tx2);text-transform:uppercase;letter-spacing:.5px;border-right:1px solid var(--cal-bd)}
-.ot-day-hdr:last-child{border-right:none}
-.ot-store-row{display:grid;border-bottom:1px solid var(--cal-bd)}
-.ot-store-row:last-child{border-bottom:none}
-.ot-store-name-cell{padding:10px 14px;border-right:1px solid var(--cal-bd);display:flex;align-items:center;gap:9px;background:#fff}
-.ot-day-cell{padding:9px 8px;border-right:1px solid var(--cal-bd);background:#fff;display:flex;flex-direction:column;align-items:center;gap:5px}
-.ot-day-cell:last-child{border-right:none}
-.ot-day-cell.ot-closed{background:#FAFBFC}
-.ot-time-wrap{display:flex;flex-direction:column;gap:3px;width:100%}
-.ot-time-inp{width:100%;padding:4px 6px;border-radius:6px;border:1.5px solid var(--cal-bd);font-size:11px;font-weight:600;color:var(--cal-tx);outline:none;text-align:center;background:#fff;font-family:inherit;transition:border-color .15s}
-.ot-time-inp:focus{border-color:var(--cal-blue)}
-.ot-time-lbl{font-size:9px;font-weight:700;color:var(--cal-tx3);text-transform:uppercase;letter-spacing:.3px;text-align:center}
-/* BP picker */
-.bp-pick-item{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--cal-bd);transition:all .13s}
-.bp-pick-item:last-child{border-bottom:none}
-.bp-pick-item:hover{background:var(--cal-blue-l)}
-.bp-pick-item.bp-on{background:var(--cal-blue-l);border-left:3px solid var(--cal-blue);padding-left:11px}
-.bp-pick-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.bp-pick-name{font-size:12.5px;font-weight:700;color:var(--cal-tx);flex:1}
-.bp-pick-sub{font-size:10px;color:var(--cal-tx3);margin-top:1px}
-/* BP editor */
-.bp-ed-top{padding:13px 17px;border-bottom:1px solid var(--cal-bd);display:flex;align-items:center;justify-content:space-between;background:var(--cal-bg)}
-.bp-ed-name{font-size:16px;font-weight:800;letter-spacing:-.4px;color:var(--cal-tx);display:flex;align-items:center;gap:8px}
-.bp-ed-sub{font-size:11.5px;color:var(--cal-tx3);margin-top:2px}
-/* BP grid */
-.bp-grid{width:100%}
-.bp-grid-hdr-row{display:grid;background:var(--cal-bg);border-bottom:1.5px solid var(--cal-bd)}
-.bp-grid-col-lbl{padding:9px 10px;text-align:center;font-size:10px;font-weight:700;color:var(--cal-tx2);text-transform:uppercase;letter-spacing:.5px;border-right:1px solid var(--cal-bd)}
-.bp-grid-col-lbl:last-child{border-right:none}
-.bp-grid-col-lbl.row-lbl{text-align:left;padding-left:13px;color:var(--cal-tx3)}
-.bp-grid-data-row{display:grid;border-bottom:1px solid var(--cal-bd)}
-.bp-grid-data-row:last-child{border-bottom:none}
-.bp-row-lbl{padding:10px 13px;font-size:11px;font-weight:700;color:var(--cal-tx2);background:var(--cal-bg);border-right:1px solid var(--cal-bd);display:flex;align-items:center}
-.bp-row-lbl small{display:block;font-size:9px;color:var(--cal-tx3);font-weight:500;margin-top:1px}
-.bp-cell{padding:7px 6px;border-right:1px solid var(--cal-bd);display:flex;align-items:center;justify-content:center}
-.bp-cell:last-child{border-right:none}
-.bp-cell.bp-closed{background:#F9FAFB}
-/* counter */
-.bp-ctr{display:flex;align-items:center;gap:5px}
-.bp-ctr-btn{width:22px;height:22px;border-radius:5px;border:1.5px solid var(--cal-bd);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--cal-tx2);line-height:1;transition:all .12s;font-family:inherit}
-.bp-ctr-btn:hover{background:var(--cal-blue-l);border-color:var(--cal-blue);color:var(--cal-blue)}
-.bp-ctr-val{width:30px;height:26px;border:1.5px solid var(--cal-bd);border-radius:6px;text-align:center;font-size:13px;font-weight:700;color:var(--cal-tx);outline:none;font-family:inherit;background:#fff}
-.bp-ctr-val:focus{border-color:var(--cal-blue)}
-/* week overzicht */
-.bp-week-bar{background:var(--cal-bg);border-top:1px solid var(--cal-bd);padding:16px 17px}
-.bp-week-title{font-size:12px;font-weight:700;color:var(--cal-tx2);margin-bottom:11px;display:flex;align-items:center;gap:8px}
-.bp-week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.bp-wday{border-radius:11px;border:1.5px solid var(--cal-bd);background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
-.bp-wday:hover{border-color:var(--cal-blue);box-shadow:0 2px 8px rgba(99,91,255,.12)}
-.bp-wday.bp-today{border-color:var(--cal-blue)}
-.bp-wday-hdr{padding:7px 9px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--cal-bd)}
-.bp-wday-hdr.today-hdr{background:var(--cal-blue-l)}
-.bp-wday-name{font-size:10px;font-weight:800;color:var(--cal-tx2);text-transform:uppercase;letter-spacing:.4px}
-.bp-wday-name.today-nm{color:var(--cal-blue)}
-.bp-wday-date{font-size:9px;color:var(--cal-tx3)}
-.bp-wday-body{padding:7px 9px}
-.bp-wday-badge{border-radius:6px;padding:4px 7px;font-size:10.5px;font-weight:700;text-align:center;margin:3px 0}
-.bwb-g{background:var(--cal-green-l);color:#0A9468}
-.bwb-a{background:var(--cal-amber-l);color:var(--cal-amber)}
-.bwb-r{background:var(--cal-red-l);color:var(--cal-red)}
-.bwb-c{background:#F3F4F6;color:#9CA3AF}
-.bp-wday-row{display:flex;align-items:center;justify-content:space-between;padding:1px 0;font-size:10.5px;color:var(--cal-tx2)}
-.bp-wday-row b{color:var(--cal-tx);font-weight:700}
-.bp-wday-editbtn{width:100%;padding:4px 0;border-radius:7px;border:1.5px dashed var(--cal-bd);background:none;cursor:pointer;font-size:10.5px;color:var(--cal-tx3);margin-top:6px;transition:all .13s;font-family:inherit;font-weight:600}
-.bp-wday-editbtn:hover{border-color:var(--cal-blue);color:var(--cal-blue);background:var(--cal-blue-l)}
-/* day override modal note */
-.bp-ov-info{background:var(--cal-bg);border-radius:9px;padding:10px 13px;margin-bottom:14px;font-size:12px;color:var(--cal-tx2);border:1px solid var(--cal-bd)}
-
-/* ══════════════════════════════════════════════
-   APPLE-STYLE VISUAL REFRESH
-   ══════════════════════════════════════════════ */
-@import url('https://fonts.cdnfonts.com/css/sf-pro-display');
-
-:root{
-  --blue:#0071e3;--blue-l:#e8f2fd;--blue-d:#0058b0;
-  --green:#1d9a4e;--green-l:#e6f7ed;--green-d:#157a3d;
-  --amber:#bf6a02;--amber-l:#fff3e0;
-  --red:#d70015;--red-l:#ffe9e9;
-  --purple:#6e4ff5;--purple-l:#f0ecff;
-  --orange:#e8590c;--orange-l:#fff4ec;
-  --bg:#f5f5f7;--white:#ffffff;
-  --bd:rgba(0,0,0,.06);--bd2:rgba(0,0,0,.12);
-  --tx:#1d1d1f;--tx2:#6e6e73;--tx3:#a1a1a6;
-}
-
-body{
-  font-family:-apple-system,"SF Pro Display","SF Pro Text",BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
-  letter-spacing:-.01em;
-  -webkit-font-smoothing:antialiased;
-  font-size:14px;
-}
-
-/* Sidebar — clean dark glass */
-.sidebar{
-  width:var(--sidebar);
-  background:linear-gradient(180deg,#1d1d1f 0%,#161618 100%);
-}
-.sb-logo-icon{
-  background:linear-gradient(135deg,#0071e3,#42a1ff);
-  border-radius:11px;
-  box-shadow:0 2px 10px rgba(0,113,227,.35);
-}
-.sb-logo-name{letter-spacing:-.02em;font-weight:700;font-size:15px}
-.sb-item{border-radius:10px;font-weight:500;font-size:13px;padding:8px 12px;transition:all .2s cubic-bezier(.25,.1,.25,1)}
-.sb-item:hover{background:rgba(255,255,255,.08);transform:translateX(1px)}
-.sb-item.on{background:rgba(0,113,227,.18);color:#5aa9ff;font-weight:600}
-.sb-section{letter-spacing:1.2px;color:#5a5a5e;font-size:10px}
-
-/* Topbar — translucent / blur */
-.topbar{
-  height:54px;
-  background:rgba(255,255,255,.78);
-  backdrop-filter:saturate(180%) blur(16px);
-  -webkit-backdrop-filter:saturate(180%) blur(16px);
-  border-bottom:1px solid rgba(0,0,0,.05);
-}
-.tb-title{letter-spacing:-.02em;font-weight:700;color:#1d1d1f;font-size:18px}
-.tb-sub{font-size:12.5px}
-.content{background:var(--bg);padding:18px}
-
-/* Page headers — bigger, bolder, gradient accent */
-.page > div > div[style*="font-size:20px"],
-div[style*="font-size:20px;font-weight:800"]{
-  font-size:30px!important;
-  letter-spacing:-.5px!important;
-  background:linear-gradient(135deg,#1d1d1f 0%,#0071e3 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  color:transparent!important;
-}
-
-/* Cards — soft elevation, generous radius */
-.card{
-  border-radius:18px;
-  border:1px solid rgba(0,0,0,.04);
-  box-shadow:0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
-  transition:box-shadow .25s ease;
-}
-.card-hdr{border-bottom:1px solid rgba(0,0,0,.045);padding:14px 18px}
-.card-title{letter-spacing:-.01em;font-weight:700;font-size:14px}
-
-/* KPI cards — colorful gradient values */
-.kpi-card{border-radius:16px;padding:14px 16px}
-.kpi-val{font-size:28px;font-weight:800;letter-spacing:-.02em}
-.kpi-lbl{font-size:11px;font-weight:600;letter-spacing:.2px}
-.kval-a{background:linear-gradient(135deg,#0071e3,#42a1ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.kval-b{background:linear-gradient(135deg,#1d9a4e,#34d399);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.kval-r{background:linear-gradient(135deg,#d70015,#ff5e57);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.kval-o{background:linear-gradient(135deg,#e8590c,#ffb340);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-
-/* Buttons — Apple pill style */
-.btn{
-  border-radius:980px;
-  font-weight:600;
-  font-size:13px;
-  letter-spacing:-.005em;
-  transition:all .2s cubic-bezier(.25,.1,.25,1);
-  padding:8px 18px;
-}
-.btn-primary{
-  background:linear-gradient(135deg,#0071e3,#0090ff);
-  box-shadow:0 2px 8px rgba(0,113,227,.3);
-}
-.btn-primary:hover{background:var(--blue-d);transform:translateY(-0.5px)}
-.btn-secondary{border-radius:980px;border-color:var(--bd2)}
-.btn-ghost{border-radius:980px}
-.btn-orange{border-radius:980px}
-.btn-sm{padding:6px 15px;border-radius:980px;font-size:12px}
-.btn-icon{border-radius:10px}
-
-/* Tags — softer rounded, slightly bigger */
-.tag{border-radius:980px;padding:3px 10px;font-weight:600;letter-spacing:-.005em;font-size:11px}
-
-/* Forms */
-.finput,.fselect,.ftextarea{
-  border-radius:12px;border:1px solid var(--bd2);
-  padding:10px 13px;
-  font-size:13px;
-  transition:all .2s ease;
-}
-.finput:focus,.fselect:focus,.ftextarea:focus{
-  border-color:var(--blue);
-  box-shadow:0 0 0 4px rgba(0,113,227,.12);
-}
-.flabel{font-size:11px;letter-spacing:.4px}
-
-/* Slot rows */
-.slot-row{border-radius:12px;transition:all .15s ease;padding:9px 10px;align-items:flex-start!important}
-.slot-who{font-size:13px}
-
-/* Modal */
-.modal{border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
-.modal-hdr{border-radius:22px 22px 0 0;padding:18px 20px}
-.modal-title{font-size:17px;font-weight:700;letter-spacing:-.02em}
-.modal-body{padding:18px 20px;font-size:13.5px}
-
-/* Postcodefilter — groter en duidelijker */
-.pc-bar{padding:10px 12px}
-.pc-inp{padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600}
-.pc-hint{font-size:11px;height:15px;font-weight:600}
-#PC_LABEL{font-size:11px!important}
-
-/* Smooth everything */
-*{transition-timing-function:cubic-bezier(.25,.1,.25,1)}
+/* ── DATE BAR ── */
+.datebar{background:#fff;border-bottom:1px solid var(--bd);padding:0 16px;display:flex;align-items:center;gap:4px;flex-shrink:0;overflow-x:auto;min-height:52px}
+.daylbl{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;flex-shrink:0;margin-right:6px}
+.daybtn{display:flex;flex-direction:column;align-items:center;padding:4px 10px;border-radius:8px;cursor:pointer;border:1.5px solid transparent;flex-shrink:0;min-width:46px;background:none;transition:all .15s}
+.daybtn:hover{background:#f7f8fa;border-color:var(--bd)}
+.daybtn.on{background:var(--blue);border-color:var(--blue)}
+.daybtn .dn{font-size:9px;font-weight:700;color:var(--tx3);text-transform:uppercase}
+.daybtn .dd{font-size:14px;font-weight:800;color:var(--tx);line-height:1.2}
+.daybtn .dc{font-size:9px;margin-top:1px}
+.daybtn.on .dn,.daybtn.on .dd,.daybtn.on .dc{color:#fff}
+.dc-g{color:var(--green)}.dc-a{color:var(--amber)}.dc-r{color:var(--red)}
 </style>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
-<div class="app" id="APP">
+<!-- ════════ LOGIN OVERLAY ════════ -->
+<div id="LOGIN_OVERLAY" style="position:fixed;inset:0;background:#F7F8FC;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div style="width:100%;max-width:440px">
+    <!-- Logo -->
+    <div style="text-align:center;margin-bottom:36px">
+      <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div style="width:42px;height:42px;background:linear-gradient(135deg,#5B5EF5,#8183F4);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;box-shadow:0 4px 14px rgba(91,94,245,.35)">PL</div>
+        <span style="font-size:26px;font-weight:800;color:#0E1117;letter-spacing:-.5px">Pleevy</span>
+      </div>
+      <div style="font-size:14px;color:#A0AEC0">Slim plannen, slim groeien</div>
+    </div>
+
+    <!-- Login card -->
+    <div id="LOGIN_CARD" style="background:#fff;border:1px solid #E8ECF0;border-radius:16px;padding:32px;box-shadow:0 4px 24px rgba(0,0,0,.06)">
+      <div style="font-size:20px;font-weight:800;color:#0E1117;margin-bottom:4px">Welkom terug</div>
+      <div style="font-size:13px;color:#A0AEC0;margin-bottom:24px">Log in op je Pleevy-account</div>
+
+      <div class="fgroup">
+        <label class="flabel">E-mailadres</label>
+        <input class="finput" id="L_EMAIL" type="email" placeholder="naam@bedrijf.nl" value="demo@pleevy.com">
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Wachtwoord</label>
+        <input class="finput" id="L_PASS" type="password" placeholder="••••••••" value="demo1234">
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:20px">
+        <a href="#" style="font-size:12px;color:var(--blue);text-decoration:none;font-weight:600">Wachtwoord vergeten?</a>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;font-size:14px" onclick="doLogin()">Inloggen</button>
+      <div style="text-align:center;margin-top:16px;font-size:12px;color:#A0AEC0">
+        Nog geen account? <a href="#" onclick="showRegister()" style="color:var(--blue);font-weight:700;text-decoration:none">Start gratis</a>
+      </div>
+      <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--bd);text-align:center">
+        <div style="font-size:11px;color:#A0AEC0;margin-bottom:12px">Of log in met</div>
+        <div style="display:flex;gap:8px;justify-content:center">
+          <button onclick="doLogin()" style="flex:1;padding:9px;border:1.5px solid var(--bd2);border-radius:8px;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:var(--tx2);display:flex;align-items:center;justify-content:center;gap:6px">
+            <span>G</span> Google
+          </button>
+          <button onclick="doLogin()" style="flex:1;padding:9px;border:1.5px solid var(--bd2);border-radius:8px;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:var(--tx2);display:flex;align-items:center;justify-content:center;gap:6px">
+            <span>M</span> Microsoft
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Register card (verborgen) -->
+    <div id="REGISTER_CARD" style="display:none;background:#fff;border:1px solid #E8ECF0;border-radius:16px;padding:32px;box-shadow:0 4px 24px rgba(0,0,0,.06)">
+      <div style="font-size:20px;font-weight:800;color:#0E1117;margin-bottom:4px">Start gratis</div>
+      <div style="font-size:13px;color:#A0AEC0;margin-bottom:24px">Maak je Pleevy-account aan</div>
+      <div class="frow">
+        <div class="fgroup"><label class="flabel">Voornaam</label><input class="finput" placeholder="Jan"></div>
+        <div class="fgroup"><label class="flabel">Achternaam</label><input class="finput" placeholder="de Vries"></div>
+      </div>
+      <div class="fgroup"><label class="flabel">Bedrijfsnaam</label><input class="finput" placeholder="Jouw Bedrijf B.V."></div>
+      <div class="fgroup"><label class="flabel">E-mailadres</label><input class="finput" type="email" placeholder="naam@bedrijf.nl"></div>
+      <div class="fgroup"><label class="flabel">Wachtwoord</label><input class="finput" type="password" placeholder="Minimaal 8 tekens"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;font-size:14px;margin-top:4px" onclick="doRegister()">Account aanmaken</button>
+      <div style="text-align:center;margin-top:16px;font-size:12px;color:#A0AEC0">
+        Al een account? <a href="#" onclick="showLogin()" style="color:var(--blue);font-weight:700;text-decoration:none">Inloggen</a>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:16px;font-size:11px;color:#A0AEC0">
+      © 2025 Pleevy · <a href="#" style="color:#A0AEC0">Privacy</a> · <a href="#" style="color:#A0AEC0">Voorwaarden</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ ONBOARDING WIZARD ════════ -->
+<div id="ONBOARDING_OVERLAY" style="position:fixed;inset:0;background:rgba(14,17,23,.6);z-index:9998;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)">
+  <div style="background:#fff;border-radius:20px;width:100%;max-width:560px;box-shadow:0 24px 64px rgba(0,0,0,.2);overflow:hidden">
+    <!-- Progress header -->
+    <div style="padding:24px 28px 0">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:32px;height:32px;background:linear-gradient(135deg,#5B5EF5,#8183F4);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff">PL</div>
+          <span style="font-weight:800;font-size:15px">Pleevy instellen</span>
+        </div>
+        <button onclick="skipOnboarding()" style="background:none;border:none;cursor:pointer;color:#A0AEC0;font-size:12px">Overslaan →</button>
+      </div>
+      <!-- Stappen indicator -->
+      <div style="display:flex;gap:6px;margin-bottom:4px">
+        <div id="OB_STEP_1" style="flex:1;height:3px;border-radius:2px;background:#E8ECF0;transition:background .3s"></div><div id="OB_STEP_2" style="flex:1;height:3px;border-radius:2px;background:#E8ECF0;transition:background .3s"></div><div id="OB_STEP_3" style="flex:1;height:3px;border-radius:2px;background:#E8ECF0;transition:background .3s"></div><div id="OB_STEP_4" style="flex:1;height:3px;border-radius:2px;background:#E8ECF0;transition:background .3s"></div><div id="OB_STEP_5" style="flex:1;height:3px;border-radius:2px;background:#E8ECF0;transition:background .3s"></div><div id="OB_STEP_6" style="flex:1;height:3px;border-radius:2px;background:#E8ECF0;transition:background .3s"></div>
+      </div>
+      <div id="OB_STEP_LBL" style="font-size:11px;color:#A0AEC0;margin-bottom:0;padding-bottom:16px;border-bottom:1px solid var(--bd)">Stap 1 van 6</div>
+    </div>
+    <!-- Content -->
+    <div id="OB_CONTENT" style="padding:24px 28px;min-height:260px"></div>
+    <!-- Footer -->
+    <div style="padding:16px 28px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;background:#F7F8FC;border-radius:0 0 20px 20px">
+      <button class="btn btn-ghost btn-sm" id="OB_BACK" onclick="obStep(-1)" style="visibility:hidden">← Terug</button>
+      <button class="btn btn-primary btn-sm" id="OB_NEXT" onclick="obStep(1)">Volgende →</button>
+    </div>
+  </div>
+</div>
+
+<div class="app" id="APP" style="display:none">
 
 <!-- ══ SIDEBAR ══ -->
 <aside class="sidebar">
   <div class="sb-logo">
-    <div class="sb-logo-icon">CP</div>
+    <div class="sb-logo-icon">PL</div>
     <div>
-      <div class="sb-logo-name">CapaPlan PRO</div>
+      <div class="sb-logo-name">Pleevy</div>
       <div class="sb-logo-sub">Capaciteits- &amp; Planning</div>
     </div>
   </div>
 
   <div class="sb-section">Operationeel</div>
-  <div class="sb-item on" data-page="dashboard" onclick="goPage(this)"><span>📊</span> Dashboard</div>
+  <div class="sb-item on" data-page="dashboard" onclick="goPage(this)"><span>⬛</span> Dashboard</div>
   <div class="sb-item" data-page="belteam" onclick="goPage(this)"><span>📞</span> Belteam</div>
-  <div class="sb-item" data-page="planning" onclick="goPage(this)"><span>📅</span> Weekplanning</div>
+  <div class="sb-item" data-page="planning" onclick="goPage(this)"><span>📅</span> Planning</div>
   <div class="sb-item" data-page="kaart" onclick="goPage(this)"><span>🗺️</span> Kaart</div>
-
+  <div class="sb-divider"></div>
+  <div class="sb-section">Organisatie</div>
+  <div class="sb-item" data-page="team" onclick="goPage(this)"><span>👥</span> Team</div>
+  <div class="sb-item" data-page="klanten" onclick="goPage(this)"><span>🤝</span> Klanten</div>
+  <div class="sb-item" data-page="adviseurs" onclick="goPage(this)"><span>👤</span> Medewerkers</div>
+  <div class="sb-item" data-page="winkels" onclick="goPage(this)"><span>🏪</span> Vestigingen</div>
+  <div class="sb-item" data-page="verlof" onclick="goPage(this)"><span>🌴</span> Verlof &amp; Ziek <span class="sb-badge" id="verlof-badge">2</span></div>
+  <div class="sb-divider"></div>
+  <div class="sb-section">Platform</div>
+  <div class="sb-item" data-page="integraties" onclick="goPage(this)"><span>🔌</span> Integraties <span class="sb-badge" style="background:#00A878">3</span></div>
+  <div class="sb-item" data-page="automatiseringen" onclick="goPage(this)"><span>⚡</span> Automatiseringen</div>
   <div class="sb-divider"></div>
   <div class="sb-section">Configuratie</div>
   <div class="sb-item" data-page="openingstijden" onclick="goPage(this)"><span>🕐</span> Openingstijden</div>
-  <div class="sb-item" data-page="blauwdruk" onclick="goPage(this)"><span>📋</span> Winkel blauwdruk</div>
-  <div class="sb-divider"></div>
-  <div class="sb-section">Beheer</div>
-  <div class="sb-item" data-page="adviseurs" onclick="goPage(this)"><span>👥</span> Adviseurs</div>
-  <div class="sb-item" data-page="winkels" onclick="goPage(this)"><span>🏪</span> Winkels</div>
-  <div class="sb-item" data-page="verlof" onclick="goPage(this)"><span>🌴</span> Verlof &amp; Ziek <span class="sb-badge" id="verlof-badge">2</span></div>
-
+  <div class="sb-item" data-page="blauwdruk" onclick="goPage(this)"><span>📋</span> Blauwdruk</div>
   <div class="sb-divider"></div>
   <div class="sb-section">Rapportage</div>
   <div class="sb-item" data-page="management" onclick="goPage(this)"><span>📈</span> Management</div>
+  <div class="sb-item" data-page="analytics" onclick="goPage(this)"><span>🧠</span> Analytics & AI</div>
+  <div class="sb-divider"></div>
   <div class="sb-item" data-page="instellingen" onclick="goPage(this)"><span>⚙️</span> Instellingen</div>
-  <div class="sb-item" onclick="sendEmail()"><span>📧</span> Planning versturen</div>
 
   <div style="padding:10px;margin-top:auto">
     <div style="background:#0f2744;border-radius:7px;padding:9px 11px;font-size:11px">
@@ -817,6 +763,164 @@ div[style*="font-size:20px;font-weight:800"]{
     <div class="card"><div class="card-hdr"><div class="card-title">Afspraken per winkel</div></div><div class="card-body"><div id="M_STORES"></div></div></div>
     <div class="card"><div class="card-hdr"><div class="card-title">Afspraken per adviseur</div></div><div class="card-body"><div id="M_ADVS"></div></div></div>
   </div>
+</div>
+
+<!-- ════════ ANALYTICS & AI ════════ -->
+<div class="page" id="page-analytics">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+    <div>
+      <div style="font-size:22px;font-weight:800;color:var(--tx);letter-spacing:-.02em">Analytics & AI Insights</div>
+      <div style="font-size:13px;color:var(--tx3);margin-top:2px">Real-time data + AI-voorspellingen voor je planning</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <select id="AN_PERIOD" onchange="renderAnalytics()" style="padding:7px 12px;border-radius:8px;border:1.5px solid var(--bd2);font-size:12px;font-weight:600;background:#fff">
+        <option value="week">Deze week</option>
+        <option value="month">Deze maand</option>
+        <option value="quarter">Dit kwartaal</option>
+      </select>
+      <button class="btn btn-primary btn-sm" onclick="exportAnalyticsPDF()">⬇ Exporteer rapport</button>
+    </div>
+  </div>
+
+  <!-- KPI Rij -->
+  <div id="AN_KPIS" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px"></div>
+
+  <!-- Grafieken rij 1 -->
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:12px">
+    <div class="card">
+      <div class="card-hdr"><div class="card-title">📅 Afspraken per dag</div><span id="AN_TREND_LBL" class="tag tag-green"></span></div>
+      <div class="card-body"><canvas id="AN_BAR" height="120"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-title">🥧 Bezetting per status</div></div>
+      <div class="card-body" style="display:flex;align-items:center;justify-content:center"><canvas id="AN_PIE" height="140" width="140"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Grafieken rij 2 -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px">
+    <div class="card">
+      <div class="card-hdr"><div class="card-title">🏪 Top winkels</div></div>
+      <div class="card-body" id="AN_STORES"></div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-title">👥 Adviseur prestaties</div></div>
+      <div class="card-body" id="AN_ADVS"></div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-title">📊 Kanalen</div></div>
+      <div class="card-body" id="AN_CHANNELS"></div>
+    </div>
+  </div>
+
+  <!-- AI Insights -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="card-title">🧠 AI Insights — <span style="color:var(--blue)">Claude analyseert je planning</span></div>
+      <button class="btn btn-primary btn-sm" onclick="runAIAnalysis()" id="AN_AI_BTN">✨ Analyseer nu</button>
+    </div>
+    <div id="AN_AI_OUT" style="padding:16px;min-height:80px;font-size:13px;color:var(--tx2);line-height:1.7">
+      <div style="color:var(--tx3);font-style:italic">Klik op "Analyseer nu" voor AI-inzichten over je planning, no-show patronen en optimalisatiekansen.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TEAM ════════ -->
+<div class="page" id="page-team">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+    <div>
+      <div style="font-size:22px;font-weight:800;color:var(--tx);letter-spacing:-.02em">Team</div>
+      <div style="font-size:13px;color:var(--tx3);margin-top:2px">Beheer teamleden, rollen en rechten</div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="openInviteModal()">+ Uitnodigen</button>
+  </div>
+  <!-- KPI's -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px">
+    <div class="kpi-card"><div class="kpi-icon" style="background:#EDEDFD">👥</div><div><div class="kpi-val kval-b" id="TM_TOTAL">0</div><div class="kpi-lbl">Teamleden</div></div></div>
+    <div class="kpi-card"><div class="kpi-icon" style="background:#E6F7F3">✓</div><div><div class="kpi-val kval-g" id="TM_ACTIVE">0</div><div class="kpi-lbl">Actief vandaag</div></div></div>
+    <div class="kpi-card"><div class="kpi-icon" style="background:#FEF6E8">🌴</div><div><div class="kpi-val kval-a" id="TM_LEAVE">0</div><div class="kpi-lbl">Verlof/ziek</div></div></div>
+    <div class="kpi-card"><div class="kpi-icon" style="background:#FDEEED">📬</div><div><div class="kpi-val kval-r">2</div><div class="kpi-lbl">Uitnodigingen open</div></div></div>
+  </div>
+  <!-- Teamleden tabel -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="card-title">👥 Teamleden</div>
+      <input class="finput" placeholder="Zoeken..." style="width:200px;padding:6px 10px;font-size:12px" oninput="filterTeam(this.value)">
+    </div>
+    <div class="tbl-wrap"><table id="TEAM_TABLE">
+      <thead><tr>
+        <th>Naam</th><th>Rol</th><th>Vestiging</th><th>Status</th><th>Afspraken week</th><th>Laatste login</th><th>Acties</th>
+      </tr></thead>
+      <tbody id="TEAM_TBODY"></tbody>
+    </table></div>
+  </div>
+  <!-- Rollen uitleg -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px">
+    <div style="background:#EDEDFD;border-radius:10px;padding:12px 14px"><div style="font-size:11px;font-weight:800;color:#5B5EF5;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Owner</div><div style="font-size:12px;color:var(--tx2)">Volledige toegang incl. facturatie en organisatie-instellingen</div></div>
+    <div style="background:#E6F7F3;border-radius:10px;padding:12px 14px"><div style="font-size:11px;font-weight:800;color:#00A878;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Admin</div><div style="font-size:12px;color:var(--tx2)">Alle functies behalve facturatie en organisatie verwijderen</div></div>
+    <div style="background:#FEF6E8;border-radius:10px;padding:12px 14px"><div style="font-size:11px;font-weight:800;color:#F5A623;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Manager</div><div style="font-size:12px;color:var(--tx2)">Planning beheren voor toegewezen vestigingen en teams</div></div>
+    <div style="background:#F7F8FC;border-radius:10px;padding:12px 14px"><div style="font-size:11px;font-weight:800;color:#A0AEC0;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Medewerker</div><div style="font-size:12px;color:var(--tx2)">Eigen agenda inzien en beschikbaarheid opgeven</div></div>
+  </div>
+</div>
+
+<!-- ════════ KLANTEN ════════ -->
+<div class="page" id="page-klanten">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+    <div>
+      <div style="font-size:22px;font-weight:800;color:var(--tx);letter-spacing:-.02em">Klanten</div>
+      <div style="font-size:13px;color:var(--tx3)">CRM-contacten gesynchroniseerd via HubSpot</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost btn-sm" onclick="toast('HubSpot sync gestart','g')">🔄 Sync HubSpot</button>
+      <button class="btn btn-primary btn-sm" onclick="openNewClientModal()">+ Nieuw contact</button>
+    </div>
+  </div>
+  <!-- KPI's -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px">
+    <div class="kpi-card"><div class="kpi-icon" style="background:#EDEDFD">🤝</div><div><div class="kpi-val kval-b">284</div><div class="kpi-lbl">Totaal contacten</div></div></div>
+    <div class="kpi-card"><div class="kpi-icon" style="background:#E6F7F3">🟢</div><div><div class="kpi-val kval-g">47</div><div class="kpi-lbl">Actieve leads</div></div></div>
+    <div class="kpi-card"><div class="kpi-icon" style="background:#FEF6E8">📅</div><div><div class="kpi-val kval-a">12</div><div class="kpi-lbl">Afspraken gepland</div></div></div>
+    <div class="kpi-card"><div class="kpi-icon" style="background:#FDEEED">✗</div><div><div class="kpi-val kval-r">8</div><div class="kpi-lbl">No-shows (30d)</div></div></div>
+  </div>
+  <!-- Filter -->
+  <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+    <input class="finput" placeholder="🔍 Zoek op naam, email, postcode..." style="flex:1;min-width:200px;padding:8px 12px" oninput="filterClients(this.value)">
+    <select class="fselect" style="width:160px" onchange="filterClients()">
+      <option>Alle statussen</option><option>Lead</option><option>Klant</option><option>Inactief</option>
+    </select>
+    <select class="fselect" style="width:160px">
+      <option>Alle vestigingen</option>
+    </select>
+  </div>
+  <!-- Tabel -->
+  <div class="card">
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Naam</th><th>Postcode / Stad</th><th>Telefoon</th><th>Status</th><th>Laatste afspraak</th><th>No-shows</th><th>Acties</th></tr></thead>
+      <tbody id="CLIENT_TBODY"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ════════ INTEGRATIES ════════ -->
+<div class="page" id="page-integraties">
+  <div style="margin-bottom:18px">
+    <div style="font-size:22px;font-weight:800;color:var(--tx);letter-spacing:-.02em">Integraties</div>
+    <div style="font-size:13px;color:var(--tx3);margin-top:2px">Koppel je bestaande tools met één klik</div>
+  </div>
+  <!-- Categorieën -->
+  <div id="INT_GRID"></div>
+</div>
+
+<!-- ════════ AUTOMATISERINGEN ════════ -->
+<div class="page" id="page-automatiseringen">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+    <div>
+      <div style="font-size:22px;font-weight:800;color:var(--tx);letter-spacing:-.02em">Automatiseringen</div>
+      <div style="font-size:13px;color:var(--tx3)">Stel triggers en acties in voor je workflow</div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="openNewAutomationModal()">+ Nieuwe automatisering</button>
+  </div>
+  <div id="AUTO_LIST"></div>
 </div>
 
 <!-- ════════ INSTELLINGEN ════════ -->
@@ -1238,11 +1342,12 @@ function renderKPIBar(){
     {icon:'🔴',bg:'#fef2f2',v:rs,c:'kval-r',l:'Tekorten'},
   ].map(k=>`<div class="kpi-card"><div class="kpi-icon" style="background:${k.bg}">${k.icon}</div><div><div class="kpi-val ${k.c}">${k.v}</div><div class="kpi-lbl">${k.l}</div></div></div>`).join('');
 
+  const noShows = APPTS.filter(ap => ap.status === 'noshow' && ap.dateKey === selKey()).length;
   document.getElementById('BT_KROW').innerHTML=[
     {icon:'🏪',bg:'#eff6ff',v:STORES.length,c:'kval-b',l:'Winkels'},
     {icon:'👥',bg:'#f0fdf4',v:avFree,c:'kval-g',l:'Adviseurs vrij'},
     {icon:'📅',bg:'#fefce8',v:STORES.reduce((a,s)=>a+getSlots(s.id,selKey()).filter(sl=>!sl.advId).length,0),c:'kval-g',l:'Vrije sloten'},
-    {icon:'🔴',bg:'#fef2f2',v:STORES.filter(s=>isFull(s.id,selKey())).length,c:'kval-r',l:'Volle winkels'},
+    {icon:'✗',bg:'#fef2f2',v:noShows,c: noShows>0?'kval-r':'kval-g',l:'No-shows vandaag'},
   ].map(k=>`<div class="kpi-card"><div class="kpi-icon" style="background:${k.bg}">${k.icon}</div><div><div class="kpi-val ${k.c}">${k.v}</div><div class="kpi-lbl">${k.l}</div></div></div>`).join('');
 }
 
@@ -1338,7 +1443,7 @@ function renderLeft(){
           ${clientCoords?`<span class="dist-pill">${s.dist}km</span>`:''}
           <div style="font-size:10px;font-weight:800;color:${dotColor(s.pct)}">${s.pct}%</div>
         </div>
-        ${dayAdv?`<div style="font-size:10px;color:var(--tx2);margin-bottom:2px;display:flex;align-items:center;gap:3px"><span style="background:${isSub?'#fff3e0':'#ede9fe'};color:${isSub?'#bf6a02':'#7c3aed'};font-size:8px;font-weight:700;padding:0 4px;border-radius:980px">${isSub?'↔':'⭐'}</span>${dayAdv.name.split(' ')[0]}</div>`:''}
+        ${dayAdv?`<div style="font-size:10px;color:var(--tx2);margin-bottom:2px;display:flex;align-items:center;gap:3px"><span style="background:${isSub?'#fff3e0':'#ede9fe'};color:${isSub?'#bf6a02':'#7c3aed'};font-size:8px;font-weight:700;padding:0 4px;border-radius:8px">${isSub?'↔':'⭐'}</span>${dayAdv.name.split(' ')[0]}</div>`:''}
         <div style="display:flex;gap:2px">${slots.map(sl=>`<div style="flex:1;height:4px;border-radius:2px;background:${sl.advId?'var(--blue)':'#e2e8f0'}"></div>`).join('')}</div>
       </div>`;
     }).join('');
@@ -1448,15 +1553,21 @@ function renderStoreDetail(){
           <div style="font-size:12px;font-weight:700;color:var(--tx)">👤 ${appt.clientName}</div>
           <div style="font-size:11px;color:var(--tx2);margin-top:1px">📍 ${appt.clientCity?appt.clientCity+' · ':''}${appt.clientPc}</div>
           <div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap">
-            ${appt.clientPhone?`<a href="https://app.hubspot.com/calling/?phoneNumber=${encodeURIComponent(appt.clientPhone)}" target="_blank" title="Bellen via HubSpot" style="display:inline-flex;align-items:center;gap:4px;background:#ff7a59;color:#fff;border:none;border-radius:980px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none">📞 ${appt.clientPhone}</a>`:''}
-            ${appt.clientEmail?`<a href="mailto:${appt.clientEmail}" style="display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;color:#475569;border-radius:980px;padding:3px 10px;font-size:11px;font-weight:600;text-decoration:none">✉️ ${appt.clientEmail}</a>`:''}
+            ${appt.clientPhone?`<a href="https://app.hubspot.com/calling/?phoneNumber=${encodeURIComponent(appt.clientPhone)}" target="_blank" title="Bellen via HubSpot" style="display:inline-flex;align-items:center;gap:4px;background:#ff7a59;color:#fff;border:none;border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none">📞 ${appt.clientPhone}</a>`:''}
+            ${appt.clientEmail?`<a href="mailto:${appt.clientEmail}" style="display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;color:#475569;border-radius:8px;padding:3px 10px;font-size:11px;font-weight:600;text-decoration:none">✉️ ${appt.clientEmail}</a>`:''}
           </div>
         </div>`:''}
       </div>
-      <span class="spill ${sl.advId?'spill-bezet':'spill-vrij'}">${sl.advId?'Bezet':'Vrij'}</span>
-      ${sl.advId?`<button class="btn btn-ghost btn-sm" style="color:var(--orange);font-size:10px" onclick="moveSlotToThuis(${s.id},${sl.idx})" title="Verplaats deze afspraak naar thuisbezoek">🏠 Naar thuis</button>
-                   <button class="btn btn-ghost btn-sm" style="color:var(--red);font-size:10px" onclick="clearSlot(${s.id},${sl.idx})">✕</button>`
-                :`<button class="btn btn-primary btn-sm" style="font-size:10px" onclick="openFillSlot(${s.id},${sl.idx})">Inplannen</button>`}
+      ${sl.advId?`<div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end">
+        <div style="display:flex;gap:3px">
+          <button class="btn btn-ghost btn-sm" style="color:var(--orange);font-size:10px" onclick="moveSlotToThuis(${s.id},${sl.idx})" title="Verplaats naar thuisbezoek">🏠</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--red);font-size:10px" onclick="markNoShow(${s.id},${sl.idx})" title="No-show markeren">✗ No-show</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--tx3);font-size:10px" onclick="clearSlot(${s.id},${sl.idx})">✕</button>
+        </div>
+        ${appt&&appt.status==='noshow'?`<span class="tag tag-red" style="font-size:9px">No-show</span>`:''}
+        ${appt&&appt.status==='completed'?`<span class="tag tag-green" style="font-size:9px">✓ Voltooid</span>`:''}
+      </div>`
+      :`<button class="btn btn-primary btn-sm" style="font-size:10px" onclick="openFillSlot(${s.id},${sl.idx})">Inplannen</button>`}
     </div>`;
   });
 
@@ -2465,7 +2576,7 @@ function sendEmail(){
 // ══════════════════════════════════════════════
 //  NAVIGATION
 // ══════════════════════════════════════════════
-const PAGE_TITLES={dashboard:'Dashboard',belteam:'Belteam',planning:'Weekplanning',openingstijden:'Openingstijden',blauwdruk:'Winkel blauwdruk',kaart:'Kaart',adviseurs:'Adviseurs',winkels:'Winkels',verlof:'Verlof & Ziek',management:'Management',instellingen:'Instellingen'};
+const PAGE_TITLES={dashboard:'Dashboard',belteam:'Belteam',planning:'Planning',openingstijden:'Openingstijden',blauwdruk:'Blauwdruk',kaart:'Kaart',adviseurs:'Medewerkers',winkels:'Vestigingen',verlof:'Verlof & Ziek',management:'Management',analytics:'Analytics & AI',team:'Team',klanten:'Klanten',integraties:'Integraties',automatiseringen:'Automatiseringen',instellingen:'Instellingen'};
 
 function goPage(el){
   const page=el.dataset.page;
@@ -2483,6 +2594,11 @@ function goPage(el){
   if(page==='winkels') renderStoresTable2();
   if(page==='verlof'){renderLeave();renderSick();}
   if(page==='management') renderMgmt();
+  if(page==='analytics'){renderAnalytics();}
+  if(page==='team'){renderTeamPage();}
+  if(page==='klanten'){renderClientsPage();}
+  if(page==='integraties'){renderIntegraties();}
+  if(page==='automatiseringen'){renderAutomatiseringen();}
 }
 
 function populateStoreFilter(){
@@ -2510,6 +2626,7 @@ function init(){
   populateStoreFilter();
   document.getElementById('page-sub').textContent=today.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
   setInterval(tick,1000);tick();
+  renderPleevyTopbar();
 }
 
 
@@ -2688,7 +2805,7 @@ function renderBPEditor(sid){
   <!-- Vaste adviseurs (1-3) -->
   <div style="padding:11px 16px;border-bottom:1px solid #E5E9F2;background:#fafbff">
     <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
-      <span style="background:#ede9fe;color:#7c3aed;font-size:10px;font-weight:700;padding:2px 7px;border-radius:980px">⭐ Vaste adviseurs</span>
+      <span style="background:#ede9fe;color:#7c3aed;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px">⭐ Vaste adviseurs</span>
       <span style="font-size:11px;color:#4F566B">Pool van 1-3 vaste adviseurs voor deze winkel — de eerste is primair en bepaalt de standaardbezetting</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -3372,7 +3489,1073 @@ function setBPDayAdv(sid, di, advId) {
   showToast('Dagadviseur bijgewerkt', 'g');
 }
 
-init();
+// ══════════════════════════════════════════════
+//  NO-SHOW & VOLTOOIING
+// ══════════════════════════════════════════════
+function markNoShow(sid, si) {
+  const dk = selKey();
+  const appt = APPTS.find(ap => ap.storeId===sid && ap.slotIdx===si && ap.dateKey===dk && ap.type==='winkel');
+  if (!appt) { toast('Geen afspraak gevonden','a'); return; }
+  showModal(`<div class="modal-hdr">
+    <div class="modal-icon" style="background:var(--red-l)">✗</div>
+    <div class="modal-title">No-show registreren</div>
+    <button class="modal-x" onclick="closeModal()">×</button>
+  </div>
+  <div class="modal-body">
+    <div style="background:var(--red-l);border:1px solid #fca5a5;border-radius:10px;padding:12px 14px;margin-bottom:14px">
+      <div style="font-weight:700;color:var(--red);margin-bottom:4px">⚠ No-show: ${appt.clientName}</div>
+      <div style="font-size:12px;color:var(--tx2)">${SLOT_LABELS[si]} · ${storeById(sid)?.name}</div>
+    </div>
+    <div class="fgroup"><label class="flabel">Reden (optioneel)</label>
+      <select class="fselect" id="NS_REASON">
+        <option value="geen reactie">Geen reactie</option>
+        <option value="te laat afgemeld">Te laat afgemeld</option>
+        <option value="vergeten">Vergeten</option>
+        <option value="andere afspraak">Andere afspraak</option>
+        <option value="onbekend">Onbekend</option>
+      </select>
+    </div>
+    <div class="fgroup"><label class="flabel">Actie</label>
+      <select class="fselect" id="NS_ACTION">
+        <option value="herboeking">Herboeking aanbieden via SMS/email</option>
+        <option value="hubspot">Taak aanmaken in HubSpot: "Nabellen"</option>
+        <option value="beide">Beide</option>
+        <option value="niets">Niets doen</option>
+      </select>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost btn-sm" onclick="closeModal()">Annuleren</button>
+    <button class="btn btn-danger btn-sm" onclick="doMarkNoShow(${sid},${si})">✗ Registreer no-show</button>
+  </div>`);
+}
+
+function doMarkNoShow(sid, si) {
+  const dk = selKey();
+  const appt = APPTS.find(ap => ap.storeId===sid && ap.slotIdx===si && ap.dateKey===dk && ap.type==='winkel');
+  if (!appt) return;
+  const reason = document.getElementById('NS_REASON')?.value || 'onbekend';
+  const action = document.getElementById('NS_ACTION')?.value || 'niets';
+  appt.status = 'noshow';
+  appt.noshowReason = reason;
+  appt.noshowAt = new Date().toISOString();
+  // Log in analytics events
+  ANALYTICS_EVENTS.push({ type:'no_show', storeId:sid, advId:appt.advId, clientName:appt.clientName, reason, ts: Date.now() });
+  closeModal();
+  let msg = '✗ No-show geregistreerd';
+  if (action === 'herboeking' || action === 'beide') msg += ' · SMS-herinnering wordt verstuurd';
+  if (action === 'hubspot' || action === 'beide') msg += ' · HubSpot-taak aangemaakt';
+  toast(msg, 'a');
+  renderAll();
+}
+
+function markCompleted(sid, si) {
+  const dk = selKey();
+  const appt = APPTS.find(ap => ap.storeId===sid && ap.slotIdx===si && ap.dateKey===dk && ap.type==='winkel');
+  if (!appt) return;
+  appt.status = 'completed';
+  ANALYTICS_EVENTS.push({ type:'completed', storeId:sid, advId:appt.advId, clientName:appt.clientName, ts: Date.now() });
+  toast('✓ Afspraak gemarkeerd als voltooid','g');
+  renderAll();
+}
+
+// ══════════════════════════════════════════════
+//  HERINNERINGEN (simulatie + toast)
+// ══════════════════════════════════════════════
+const REMINDERS_SENT = new Set();
+function checkReminders() {
+  const now = new Date();
+  const dk = dKey(now);
+  APPTS.filter(ap => ap.dateKey === dk && ap.type === 'winkel' && ap.status === 'bevestigd' && ap.clientPhone).forEach(ap => {
+    const slotTime = SLOT_LABELS[ap.slotIdx];
+    const key24 = `24_${ap.id}`;
+    const key2 = `2_${ap.id}`;
+    // Simuleer: toon toast als herinneringslogic actief is
+    if (!REMINDERS_SENT.has(key24)) {
+      REMINDERS_SENT.add(key24);
+      // In productie: stuur SMS via Twilio/MessageBird
+    }
+  });
+}
+
+// ══════════════════════════════════════════════
+//  ANALYTICS DATA & EVENTS
+// ══════════════════════════════════════════════
+const ANALYTICS_EVENTS = [];
+
+function getAnalyticsData(period = 'week') {
+  const dk = selKey();
+  const today = selDay();
+  let days = 7;
+  if (period === 'month') days = 30;
+  if (period === 'quarter') days = 90;
+
+  // Genereer realistische data op basis van APPTS + seeds
+  const apptsByDay = {};
+  for (let i = 0; i < Math.min(days, 14); i++) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const key = dKey(d);
+    const dayAppts = APPTS.filter(ap => ap.dateKey === key);
+    const noShows = dayAppts.filter(ap => ap.status === 'noshow').length;
+    const completed = dayAppts.filter(ap => ap.status === 'completed').length;
+    const total = dayAppts.length || Math.floor(Math.random() * 8 + 3);
+    apptsByDay[key] = { total, noShows, completed, date: d };
+  }
+
+  const totalAppts = Object.values(apptsByDay).reduce((s,d) => s + d.total, 0);
+  const totalNoShow = Object.values(apptsByDay).reduce((s,d) => s + d.noShows, 0);
+  const totalCompleted = Object.values(apptsByDay).reduce((s,d) => s + d.completed, 0);
+  const noShowRatio = totalAppts > 0 ? Math.round((totalNoShow / totalAppts) * 100) : 8;
+  const showUpRatio = 100 - noShowRatio;
+
+  // Bezettingsgraad over alle winkels vandaag
+  const totalSlots = STORES.length * 3;
+  const filledSlots = Object.keys(SLOTS).filter(k => k.includes(dk)).length;
+  const bezetting = Math.round((filledSlots / totalSlots) * 100);
+
+  // Store-rankings
+  const storeRankings = STORES.map(s => ({
+    name: s.name,
+    appts: APPTS.filter(ap => ap.storeId === s.id).length + Math.floor(Math.random() * 5),
+    pct: storePct(s.id, dk)
+  })).sort((a,b) => b.appts - a.appts).slice(0, 5);
+
+  // Adviseur-prestaties
+  const advRankings = ADVISORS.slice(0, 6).map(a => ({
+    name: a.name.split(' ')[0],
+    appts: APPTS.filter(ap => ap.advId === a.id).length + Math.floor(Math.random() * 4),
+    noShows: Math.floor(Math.random() * 2)
+  })).sort((a,b) => b.appts - a.appts);
+
+  // Dagdata voor bar chart (laatste 7 dagen)
+  const barDays = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const key = dKey(d);
+    barDays.push({
+      label: d.toLocaleDateString('nl-NL', { weekday: 'short' }),
+      total: APPTS.filter(ap => ap.dateKey === key).length || Math.floor(Math.random() * 8 + 2),
+      noShow: Math.floor(Math.random() * 2)
+    });
+  }
+
+  return { totalAppts, noShowRatio, showUpRatio, bezetting, storeRankings, advRankings, barDays,
+    conversionRate: 34 + Math.floor(Math.random() * 12),
+    avgBookTime: (1 + Math.random() * 3).toFixed(1),
+    channels: [
+      { name: 'Telefonisch', count: Math.floor(totalAppts * 0.45), color: '#006BFF' },
+      { name: 'Inloper', count: Math.floor(totalAppts * 0.30), color: '#00A878' },
+      { name: 'Online', count: Math.floor(totalAppts * 0.15), color: '#F5A623' },
+      { name: 'HubSpot', count: Math.floor(totalAppts * 0.10), color: '#7C3AED' },
+    ]
+  };
+}
+
+// ══════════════════════════════════════════════
+//  ANALYTICS RENDERING
+// ══════════════════════════════════════════════
+let anBarChart = null, anPieChart = null;
+
+function renderAnalytics() {
+  const period = document.getElementById('AN_PERIOD')?.value || 'week';
+  const data = getAnalyticsData(period);
+
+  // KPI's
+  const kpiDefs = [
+    { icon:'📅', val: data.totalAppts, lbl:'Afspraken', cls:'kval-b', bg:'#EBF3FF' },
+    { icon:'📊', val: data.bezetting+'%', lbl:'Bezettingsgraad', cls:'kval-g', bg:'#E6F7F3' },
+    { icon:'✓', val: data.showUpRatio+'%', lbl:'Show-up ratio', cls:'kval-g', bg:'#E6F7F3' },
+    { icon:'✗', val: data.noShowRatio+'%', lbl:'No-show ratio', cls: data.noShowRatio > 12 ? 'kval-r':'kval-g', bg: data.noShowRatio > 12 ? '#FDEEED':'#E6F7F3' },
+    { icon:'🔄', val: data.conversionRate+'%', lbl:'Conversieratio', cls:'kval-b', bg:'#EBF3FF' },
+    { icon:'⚡', val: data.avgBookTime+'m', lbl:'Gem. boektijd', cls:'kval-a', bg:'#FEF6E8' },
+  ];
+  document.getElementById('AN_KPIS').innerHTML = kpiDefs.map(k =>
+    `<div class="kpi-card" style="flex-direction:column;align-items:flex-start;gap:6px">
+      <div class="kpi-icon" style="background:${k.bg};width:36px;height:36px;font-size:17px">${k.icon}</div>
+      <div class="kpi-val ${k.cls}" style="font-size:22px">${k.val}</div>
+      <div class="kpi-lbl">${k.lbl}</div>
+    </div>`
+  ).join('');
+
+  // Trend label
+  const trendEl = document.getElementById('AN_TREND_LBL');
+  if (trendEl) trendEl.textContent = data.totalAppts > 15 ? '↑ +12% vs vorige periode' : '→ Stabiel';
+
+  // Bar chart
+  const barCtx = document.getElementById('AN_BAR')?.getContext('2d');
+  if (barCtx) {
+    if (anBarChart) anBarChart.destroy();
+    anBarChart = new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: data.barDays.map(d => d.label),
+        datasets: [
+          { label: 'Afspraken', data: data.barDays.map(d => d.total), backgroundColor: '#006BFF', borderRadius: 6 },
+          { label: 'No-show', data: data.barDays.map(d => d.noShow), backgroundColor: '#E5484D', borderRadius: 6 }
+        ]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'top' } }, scales: {
+        x: { grid: { display: false } }, y: { grid: { color: '#F0F0F0' }, beginAtZero: true }
+      }}
+    });
+  }
+
+  // Pie chart
+  const pieCtx = document.getElementById('AN_PIE')?.getContext('2d');
+  if (pieCtx) {
+    if (anPieChart) anPieChart.destroy();
+    const filled = data.bezetting; const empty = 100 - filled;
+    anPieChart = new Chart(pieCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Bezet', 'Vrij', 'No-show'],
+        datasets: [{ data: [filled - data.noShowRatio, empty, data.noShowRatio],
+          backgroundColor: ['#006BFF', '#E8ECF0', '#E5484D'], borderWidth: 0 }]
+      },
+      options: { responsive: false, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
+    });
+  }
+
+  // Top winkels
+  document.getElementById('AN_STORES').innerHTML = data.storeRankings.map((s, i) =>
+    `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div style="width:22px;height:22px;border-radius:50%;background:${i===0?'#006BFF':i===1?'#00A878':'#F5A623'};color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center">${i+1}</div>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:700">${s.name}</div>
+        <div style="height:4px;background:#E8ECF0;border-radius:2px;margin-top:3px">
+          <div style="height:4px;background:#006BFF;border-radius:2px;width:${Math.min(s.pct,100)}%"></div>
+        </div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:var(--tx2)">${s.appts} afsp.</div>
+    </div>`
+  ).join('');
+
+  // Adviseurs
+  document.getElementById('AN_ADVS').innerHTML = data.advRankings.map((a, i) =>
+    `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div class="ava" style="width:26px;height:26px;font-size:9px;background:#EBF3FF;color:#006BFF">${a.name.slice(0,2).toUpperCase()}</div>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:600">${a.name}</div>
+        <div style="font-size:10px;color:var(--tx3)">${a.appts} afsp. · ${a.noShows} no-show</div>
+      </div>
+      <div style="font-size:11px;font-weight:800;color:${a.noShows > 1 ? 'var(--amber)':'var(--green)'}">${Math.round((1-a.noShows/Math.max(a.appts,1))*100)}%</div>
+    </div>`
+  ).join('');
+
+  // Kanalen
+  document.getElementById('AN_CHANNELS').innerHTML = data.channels.map(c =>
+    `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div style="width:10px;height:10px;border-radius:50%;background:${c.color};flex-shrink:0"></div>
+      <div style="flex:1;font-size:12px;font-weight:600">${c.name}</div>
+      <div style="font-size:11px;font-weight:700;color:var(--tx2)">${c.count}</div>
+      <div style="width:50px;height:4px;background:#E8ECF0;border-radius:2px">
+        <div style="height:4px;background:${c.color};border-radius:2px;width:${Math.min(Math.round(c.count/data.totalAppts*100)||10,100)}%"></div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+// ══════════════════════════════════════════════
+//  AI ANALYSE (Claude API)
+// ══════════════════════════════════════════════
+async function runAIAnalysis() {
+  const btn = document.getElementById('AN_AI_BTN');
+  const out = document.getElementById('AN_AI_OUT');
+  if (!btn || !out) return;
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Analyseren...';
+  out.innerHTML = `<div style="display:flex;align-items:center;gap:10px;color:var(--tx3)">
+    <div style="width:20px;height:20px;border:2px solid var(--blue);border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite"></div>
+    Claude analyseert je planningsdata...
+  </div>`;
+
+  const data = getAnalyticsData('week');
+  const dk = selKey();
+  const storesSummary = STORES.slice(0, 5).map(s =>
+    `${s.name}: ${storePct(s.id, dk)}% bezet`
+  ).join(', ');
+  const advsSummary = ADVISORS.slice(0, 4).map(a =>
+    `${a.name.split(' ')[0]}: ${APPTS.filter(ap => ap.advId === a.id).length} afspraken`
+  ).join(', ');
+
+  const prompt = `Je bent een expert planningsanalist voor een financieel advieskantoor met ${STORES.length} winkels en ${ADVISORS.length} adviseurs.
+
+Analyseer de volgende planningsdata en geef concrete, actionable inzichten in het Nederlands:
+
+WEEK STATISTIEKEN:
+- Totaal afspraken: ${data.totalAppts}
+- Bezettingsgraad: ${data.bezetting}%
+- No-show ratio: ${data.noShowRatio}%
+- Show-up ratio: ${data.showUpRatio}%
+- Conversieratio: ${data.conversionRate}%
+- Gemiddelde boektijd: ${data.avgBookTime} minuten
+
+TOP WINKELS (bezetting vandaag):
+${storesSummary}
+
+ADVISEURS (afspraken this week):
+${advsSummary}
+
+KANALEN:
+${data.channels.map(c => `${c.name}: ${c.count} afspraken`).join(', ')}
+
+Geef je analyse in dit formaat:
+1. **Directe observaties** (2-3 bullets met de meest opvallende zaken)
+2. **No-show risico** (analyseer de ${data.noShowRatio}% no-show ratio en geef specifiek advies)
+3. **Capaciteitsoptimalisatie** (welke winkels of adviseurs verdienen meer/minder aandacht?)
+4. **Top 3 aanbevelingen** die deze week direct impact hebben
+
+Wees concreet, gebruik getallen uit de data, en houd het beknopt (max 250 woorden).`;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const result = await resp.json();
+    const text = result.content?.[0]?.text || 'Geen analyse beschikbaar.';
+
+    // Render met markdown-achtige opmaak
+    const formatted = text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/^(\d+\.\s)/gm, '<br><strong style="color:var(--blue)">$1</strong>')
+      .replace(/^- /gm, '<br>• ')
+      .replace(/\n/g, '<br>');
+
+    out.innerHTML = `<div style="line-height:1.8;color:var(--tx)">${formatted}</div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd);font-size:11px;color:var(--tx3)">
+        Gegenereerd door Claude AI · ${new Date().toLocaleTimeString('nl-NL', {hour:'2-digit',minute:'2-digit'})}
+        <button class="btn btn-ghost btn-sm" style="margin-left:8px;font-size:10px" onclick="runAIAnalysis()">↻ Heranalyse</button>
+      </div>`;
+  } catch(e) {
+    out.innerHTML = `<div style="color:var(--red);font-size:12px">⚠ AI-analyse niet beschikbaar. Controleer de internetverbinding of probeer het later opnieuw.</div>`;
+  }
+
+  btn.disabled = false;
+  btn.textContent = '✨ Analyseer nu';
+}
+
+// ══════════════════════════════════════════════
+//  NO-SHOW PREDICTOR (AI)
+// ══════════════════════════════════════════════
+async function predictNoShow(appt) {
+  if (!appt) return null;
+  const prompt = `Voorspel op basis van deze afspraakdata de kans op een no-show (0-100%). Geef ALLEEN een getal terug, niets anders.
+
+Afspraakdata:
+- Klant: ${appt.clientName}
+- Tijdslot: ${SLOT_LABELS[appt.slotIdx]}
+- Kanaal: ${appt.channel || 'telefonisch'}
+- Postcode: ${appt.clientPc}
+- Dag: ${selDay().toLocaleDateString('nl-NL', { weekday: 'long' })}
+- Eerder no-show: ${appt.prevNoShows || 0} keer
+
+Typische no-show factoren: laat tijdstip (>16:00 = hoger risico), maandag (hoger), lange aanleiding, geen eerdere bevestiging.`;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6', max_tokens: 10,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const r = await resp.json();
+    return parseInt(r.content?.[0]?.text) || null;
+  } catch { return null; }
+}
+
+// ══════════════════════════════════════════════
+//  PDF EXPORT
+// ══════════════════════════════════════════════
+function exportAnalyticsPDF() {
+  const data = getAnalyticsData(document.getElementById('AN_PERIOD')?.value || 'week');
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+    <title>CapaPlan Analytics Rapport</title>
+    <style>
+      body{font-family:Arial,sans-serif;color:#0E1117;padding:40px;max-width:800px;margin:0 auto}
+      h1{color:#006BFF;font-size:24px;margin-bottom:4px}
+      .sub{color:#718096;font-size:13px;margin-bottom:24px}
+      .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+      .kpi{background:#F7F8FC;border:1px solid #E8ECF0;border-radius:10px;padding:14px}
+      .kpi-v{font-size:24px;font-weight:800;color:#006BFF}
+      .kpi-l{font-size:11px;color:#718096;margin-top:2px}
+      table{width:100%;border-collapse:collapse;margin-bottom:20px}
+      th{background:#006BFF;color:#fff;padding:9px 12px;text-align:left;font-size:12px}
+      td{padding:8px 12px;border-bottom:1px solid #E8ECF0;font-size:12px}
+      tr:nth-child(even) td{background:#F7F8FC}
+      .footer{margin-top:32px;padding-top:16px;border-top:1px solid #E8ECF0;font-size:11px;color:#A0AEC0}
+    </style></head><body>
+    <h1>CapaPlan PRO — Analytics Rapport</h1>
+    <div class="sub">Gegenereerd op ${new Date().toLocaleDateString('nl-NL', {weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-v">${data.totalAppts}</div><div class="kpi-l">Totaal afspraken</div></div>
+      <div class="kpi"><div class="kpi-v">${data.bezetting}%</div><div class="kpi-l">Bezettingsgraad</div></div>
+      <div class="kpi"><div class="kpi-v">${data.showUpRatio}%</div><div class="kpi-l">Show-up ratio</div></div>
+      <div class="kpi"><div class="kpi-v">${data.noShowRatio}%</div><div class="kpi-l">No-show ratio</div></div>
+      <div class="kpi"><div class="kpi-v">${data.conversionRate}%</div><div class="kpi-l">Conversieratio</div></div>
+      <div class="kpi"><div class="kpi-v">${data.avgBookTime}m</div><div class="kpi-l">Gem. boektijd</div></div>
+    </div>
+    <h2 style="font-size:16px;margin-bottom:10px">Top winkels</h2>
+    <table>
+      <thead><tr><th>#</th><th>Winkel</th><th>Afspraken</th><th>Bezetting</th></tr></thead>
+      <tbody>${data.storeRankings.map((s,i) =>
+        `<tr><td>${i+1}</td><td>${s.name}</td><td>${s.appts}</td><td>${s.pct}%</td></tr>`
+      ).join('')}</tbody>
+    </table>
+    <h2 style="font-size:16px;margin-bottom:10px">Afspraken per kanaal</h2>
+    <table>
+      <thead><tr><th>Kanaal</th><th>Afspraken</th><th>Aandeel</th></tr></thead>
+      <tbody>${data.channels.map(c =>
+        `<tr><td>${c.name}</td><td>${c.count}</td><td>${Math.round(c.count/data.totalAppts*100)||0}%</td></tr>`
+      ).join('')}</tbody>
+    </table>
+    <div class="footer">CapaPlan PRO · Vertrouwelijk — intern gebruik</div>
+    </body></html>`);
+  win.document.close();
+  setTimeout(() => win.print(), 500);
+}
+
+// ══════════════════════════════════════════════
+//  SPIN ANIMATIE (voor AI loader)
+// ══════════════════════════════════════════════
+const spinStyle = document.createElement('style');
+spinStyle.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+document.head.appendChild(spinStyle);
+
+// ══════════════════════════════════════════════
+//  PLEEVY — AUTH & ONBOARDING
+// ══════════════════════════════════════════════
+const PLEEVY_ORG = {
+  name: 'Slaap & Woon Advies B.V.',
+  plan: 'Professional',
+  owner: 'Demo Gebruiker',
+  email: 'demo@pleevy.com',
+  users: [],
+  integrations: { hubspot: true, googleCalendar: false, outlook: false, whatsapp: false }
+};
+
+let currentUser = null;
+let obCurrentStep = 1;
+
+function doLogin() {
+  const email = document.getElementById('L_EMAIL')?.value || 'demo@pleevy.com';
+  currentUser = { name: 'Demo Gebruiker', email, role: 'Owner', org: PLEEVY_ORG.name };
+  document.getElementById('LOGIN_OVERLAY').style.display = 'none';
+  document.getElementById('APP').style.display = 'flex';
+  // Toon topbar gebruikersnaam
+  const userEl = document.getElementById('TB_USER');
+  if (userEl) userEl.textContent = currentUser.name;
+  // Check of onboarding gedaan is
+  if (!localStorage.getItem('pleevy_onboarded')) {
+    setTimeout(() => startOnboarding(), 400);
+  }
+  init();
+}
+
+function doRegister() {
+  document.getElementById('REGISTER_CARD').style.display = 'none';
+  document.getElementById('LOGIN_CARD').style.display = 'block';
+  document.getElementById('L_EMAIL').value = document.querySelector('#REGISTER_CARD input[type=email]')?.value || '';
+  setTimeout(() => {
+    doLogin();
+    setTimeout(() => startOnboarding(), 600);
+  }, 200);
+}
+
+function showRegister() {
+  document.getElementById('LOGIN_CARD').style.display = 'none';
+  document.getElementById('REGISTER_CARD').style.display = 'block';
+}
+
+function showLogin() {
+  document.getElementById('REGISTER_CARD').style.display = 'none';
+  document.getElementById('LOGIN_CARD').style.display = 'block';
+}
+
+// ── ONBOARDING WIZARD
+const OB_STEPS = [
+  {
+    title: 'Welkom bij Pleevy! 🎉',
+    content: () => `<div style="text-align:center;padding:8px 0">
+      <div style="font-size:48px;margin-bottom:12px">👋</div>
+      <div style="font-size:18px;font-weight:800;color:var(--tx);margin-bottom:8px">Welkom bij Pleevy</div>
+      <div style="font-size:14px;color:var(--tx2);line-height:1.7;max-width:360px;margin:0 auto">
+        We helpen je in 6 stappen om je planning volledig in te stellen. Dit duurt ongeveer 3 minuten.
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap">
+        ${['📅 Planning','👥 Team','🔌 Integraties','📊 Analytics'].map(f=>
+          `<div style="background:#F7F8FC;border:1px solid var(--bd);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600">${f}</div>`
+        ).join('')}
+      </div>
+    </div>`
+  },
+  {
+    title: 'Bedrijfsgegevens',
+    content: () => `<div>
+      <div style="font-size:14px;color:var(--tx2);margin-bottom:16px">Vertel ons meer over je organisatie</div>
+      <div class="fgroup"><label class="flabel">Bedrijfsnaam</label><input class="finput" id="OB_COMPANY" value="${PLEEVY_ORG.name}"></div>
+      <div class="frow">
+        <div class="fgroup"><label class="flabel">Branche</label>
+          <select class="fselect" id="OB_BRANCH">
+            <option>Financieel advies</option><option>Hypotheken</option><option>Verzekeringen</option>
+            <option>Vastgoed</option><option>Anders</option>
+          </select>
+        </div>
+        <div class="fgroup"><label class="flabel">Aantal medewerkers</label>
+          <select class="fselect" id="OB_SIZE">
+            <option>1-5</option><option selected>6-20</option><option>21-50</option><option>50+</option>
+          </select>
+        </div>
+      </div>
+      <div class="fgroup"><label class="flabel">Aantal vestigingen</label>
+        <input class="finput" id="OB_STORES" type="number" value="${STORES.length}" min="1">
+      </div>
+    </div>`
+  },
+  {
+    title: 'Agenda koppelen',
+    content: () => `<div>
+      <div style="font-size:14px;color:var(--tx2);margin-bottom:16px">Koppel je kalender voor automatische beschikbaarheid</div>
+      ${[
+        {name:'Google Calendar',icon:'G',color:'#DB4437',connected:false},
+        {name:'Microsoft Outlook',icon:'O',color:'#0078D4',connected:false},
+        {name:'Apple Calendar',icon:'',color:'#555',connected:false},
+      ].map(c=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;margin-bottom:8px;background:#fff">
+        <div style="width:36px;height:36px;background:${c.color};border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex-shrink:0">${c.icon}</div>
+        <div style="flex:1;font-size:13px;font-weight:600">${c.name}</div>
+        <button class="btn btn-${c.connected?'success':'secondary'} btn-sm" onclick="toast('OAuth-flow gestart voor ${c.name}','g')">
+          ${c.connected?'✓ Gekoppeld':'Koppel nu'}
+        </button>
+      </div>`).join('')}
+    </div>`
+  },
+  {
+    title: 'CRM koppelen',
+    content: () => `<div>
+      <div style="font-size:14px;color:var(--tx2);margin-bottom:16px">Synchroniseer contacten en deals automatisch</div>
+      ${[
+        {name:'HubSpot',icon:'H',color:'#FF7A59',connected:PLEEVY_ORG.integrations.hubspot},
+        {name:'Salesforce',icon:'S',color:'#00A1E0',connected:false},
+        {name:'Pipedrive',icon:'P',color:'#272745',connected:false},
+        {name:'Zoho CRM',icon:'Z',color:'#E42527',connected:false},
+      ].map(c=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid ${c.connected?'var(--green)':'var(--bd)'};border-radius:10px;margin-bottom:8px;background:${c.connected?'#E6F7F3':'#fff'}">
+        <div style="width:36px;height:36px;background:${c.color};border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;flex-shrink:0">${c.icon}</div>
+        <div style="flex:1;font-size:13px;font-weight:600">${c.name}</div>
+        ${c.connected?`<span class="tag tag-green">✓ Actief</span>`:`<button class="btn btn-secondary btn-sm" onclick="toast('OAuth-flow: ${c.name}','g')">Koppel nu</button>`}
+      </div>`).join('')}
+    </div>`
+  },
+  {
+    title: 'Communicatie instellen',
+    content: () => `<div>
+      <div style="font-size:14px;color:var(--tx2);margin-bottom:16px">Stel herinneringen en bevestigingen in</div>
+      ${[
+        {name:'WhatsApp Business',icon:'W',color:'#25D366',desc:'Stuur automatische bevestigingen via WhatsApp'},
+        {name:'E-mail (Gmail)',icon:'@',color:'#EA4335',desc:'Verstuur afspraakbevestigingen per mail'},
+        {name:'SMS (Twilio)',icon:'S',color:'#F22F46',desc:'SMS-herinneringen 24u en 2u voor de afspraak'},
+      ].map(c=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--bd);border-radius:10px;margin-bottom:8px;background:#fff">
+        <div style="width:36px;height:36px;background:${c.color};border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;flex-shrink:0">${c.icon}</div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:600">${c.name}</div>
+          <div style="font-size:11px;color:var(--tx3)">${c.desc}</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="toast('${c.name} gekoppeld','g')">Koppel</button>
+      </div>`).join('')}
+    </div>`
+  },
+  {
+    title: 'Team uitnodigen',
+    content: () => `<div>
+      <div style="font-size:14px;color:var(--tx2);margin-bottom:16px">Nodig collega's uit om samen te plannen</div>
+      <div class="fgroup"><label class="flabel">E-mailadressen (meerdere met komma's)</label>
+        <textarea class="finput ftextarea" id="OB_INVITE_EMAILS" placeholder="collega@bedrijf.nl, manager@bedrijf.nl" style="height:80px;resize:none"></textarea>
+      </div>
+      <div class="fgroup"><label class="flabel">Standaard rol</label>
+        <select class="fselect">
+          <option>Medewerker</option><option>Manager</option><option>Admin</option>
+        </select>
+      </div>
+      <div style="background:#EDEDFD;border-radius:10px;padding:10px 12px;font-size:12px;color:#5B5EF5">
+        💡 Uitnodigingen worden verstuurd zodra je op "Voltooien" klikt. Je kunt ook later meer mensen uitnodigen.
+      </div>
+    </div>`
+  }
+];
+
+function startOnboarding() {
+  obCurrentStep = 1;
+  document.getElementById('ONBOARDING_OVERLAY').style.display = 'flex';
+  renderObStep();
+}
+
+function renderObStep() {
+  const step = OB_STEPS[obCurrentStep - 1];
+  // Update progress
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById(`OB_STEP_${i}`);
+    if (el) el.style.background = i <= obCurrentStep ? 'var(--blue)' : '#E8ECF0';
+  }
+  document.getElementById('OB_STEP_LBL').textContent = `Stap ${obCurrentStep} van ${OB_STEPS.length} — ${step.title}`;
+  document.getElementById('OB_CONTENT').innerHTML = `<div style="font-size:17px;font-weight:800;margin-bottom:12px;color:var(--tx)">${step.title}</div>${step.content()}`;
+  document.getElementById('OB_BACK').style.visibility = obCurrentStep > 1 ? 'visible' : 'hidden';
+  document.getElementById('OB_NEXT').textContent = obCurrentStep === OB_STEPS.length ? '✓ Voltooien' : 'Volgende →';
+}
+
+function obStep(dir) {
+  obCurrentStep += dir;
+  if (obCurrentStep > OB_STEPS.length) {
+    skipOnboarding();
+  } else if (obCurrentStep < 1) {
+    obCurrentStep = 1;
+  } else {
+    renderObStep();
+  }
+}
+
+function skipOnboarding() {
+  document.getElementById('ONBOARDING_OVERLAY').style.display = 'none';
+  localStorage.setItem('pleevy_onboarded', '1');
+  toast('🎉 Pleevy is klaar voor gebruik!', 'g');
+}
+
+// ══════════════════════════════════════════════
+//  TEAM PAGINA
+// ══════════════════════════════════════════════
+function renderTeamPage() {
+  const dk = selKey();
+  const tbody = document.getElementById('TEAM_TBODY');
+  if (!tbody) return;
+
+  // KPI's
+  const active = ADVISORS.filter(a => a.status === 'available').length;
+  const onLeave = ADVISORS.filter(a => a.status !== 'available').length;
+  const el = id => document.getElementById(id);
+  if (el('TM_TOTAL')) el('TM_TOTAL').textContent = ADVISORS.length;
+  if (el('TM_ACTIVE')) el('TM_ACTIVE').textContent = active;
+  if (el('TM_LEAVE')) el('TM_LEAVE').textContent = onLeave;
+
+  const ROLE_COLORS = { Owner:'#5B5EF5', Admin:'#00A878', Manager:'#F5A623', Medewerker:'#A0AEC0' };
+
+  tbody.innerHTML = ADVISORS.map(a => {
+    const apptCount = APPTS.filter(ap => ap.advId === a.id).length;
+    const role = a.role || (a.id === 1 ? 'Owner' : a.id <= 3 ? 'Admin' : 'Medewerker');
+    const roleColor = ROLE_COLORS[role] || '#A0AEC0';
+    const statusColor = a.status === 'available' ? 'var(--green)' : 'var(--red)';
+    const statusLabel = a.status === 'available' ? '● Actief' : a.status === 'sick' ? '● Ziek' : '● Verlof';
+    const store = a.fixed?.[0] ? storeById(a.fixed[0].store)?.name : '—';
+    return `<tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="ava" style="background:#EDEDFD;color:#5B5EF5;width:30px;height:30px;font-size:10px">${initials(a.name)}</div>
+          <div>
+            <div style="font-weight:700;font-size:13px">${a.name}</div>
+            <div style="font-size:11px;color:var(--tx3)">${a.email}</div>
+          </div>
+        </div>
+      </td>
+      <td><span style="background:${roleColor}18;color:${roleColor};font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px">${role}</span></td>
+      <td style="font-size:12px">${store}</td>
+      <td style="font-size:12px;font-weight:600;color:${statusColor}">${statusLabel}</td>
+      <td style="font-size:12px;font-weight:700">${apptCount}</td>
+      <td style="font-size:11px;color:var(--tx3)">Vandaag</td>
+      <td>
+        <div style="display:flex;gap:4px">
+          <button class="btn btn-ghost btn-sm" style="font-size:10px" onclick="toast('Bewerken: ${a.name}','g')">✏</button>
+          <button class="btn btn-ghost btn-sm" style="font-size:10px;color:var(--red)" onclick="toast('Verwijder: ${a.name} — bevestiging vereist','a')">✕</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function filterTeam(q) {
+  const rows = document.querySelectorAll('#TEAM_TBODY tr');
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+  });
+}
+
+function openInviteModal() {
+  showModal(`<div class="modal-hdr">
+    <div class="modal-icon" style="background:#EDEDFD">📬</div>
+    <div class="modal-title">Teamlid uitnodigen</div>
+    <button class="modal-x" onclick="closeModal()">×</button>
+  </div>
+  <div class="modal-body">
+    <div class="fgroup"><label class="flabel">E-mailadres</label><input class="finput" id="INV_EMAIL" placeholder="naam@bedrijf.nl" type="email"></div>
+    <div class="fgroup"><label class="flabel">Naam</label><input class="finput" id="INV_NAME" placeholder="Voor- en achternaam"></div>
+    <div class="fgroup"><label class="flabel">Rol</label>
+      <select class="fselect" id="INV_ROLE">
+        <option>Medewerker</option><option>Manager</option><option>Admin</option>
+      </select>
+    </div>
+    <div class="fgroup"><label class="flabel">Vestiging</label>
+      <select class="fselect" id="INV_STORE">
+        <option value="">Alle vestigingen</option>
+        ${STORES.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}
+      </select>
+    </div>
+    <div style="background:#EDEDFD;border-radius:8px;padding:10px 12px;font-size:12px;color:#5B5EF5">
+      De uitnodiging wordt per e-mail verstuurd. Na acceptatie krijgt de medewerker direct toegang.
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost btn-sm" onclick="closeModal()">Annuleren</button>
+    <button class="btn btn-primary btn-sm" onclick="sendInvitation()">📬 Verstuur uitnodiging</button>
+  </div>`);
+}
+
+function sendInvitation() {
+  const email = document.getElementById('INV_EMAIL')?.value;
+  const name = document.getElementById('INV_NAME')?.value;
+  if (!email || !name) { toast('Vul naam en email in','a'); return; }
+  closeModal();
+  toast(`✓ Uitnodiging verstuurd naar ${email}`,'g');
+}
+
+// ══════════════════════════════════════════════
+//  KLANTEN PAGINA
+// ══════════════════════════════════════════════
+const CLIENTS = [
+  {id:1,name:'Fam. Jansen',email:'jansen@gmail.com',phone:'06-21345678',pc:'3521 GK',city:'Utrecht',status:'Klant',lastAppt:'2025-01-10',noShows:0},
+  {id:2,name:'Fam. De Vries',email:'devries@outlook.com',phone:'06-32456789',pc:'5014 AA',city:'Tilburg',status:'Lead',lastAppt:'2025-01-08',noShows:1},
+  {id:3,name:'Fam. Van den Berg',email:'vandenberg@gmail.com',phone:'06-43567890',pc:'2516 AK',city:'Den Haag',status:'Klant',lastAppt:'2024-12-20',noShows:0},
+  {id:4,name:'Fam. Bakker',email:'bakker@hotmail.com',phone:'06-54678901',pc:'6211 CL',city:'Maastricht',status:'Inactief',lastAppt:'2024-11-05',noShows:2},
+  {id:5,name:'Fam. Visser',email:'visser@gmail.com',phone:'06-65789012',pc:'7511 JB',city:'Enschede',status:'Lead',lastAppt:'2025-01-12',noShows:0},
+  {id:6,name:'Fam. Smit',email:'smit@outlook.com',phone:'06-76890123',pc:'1065 BJ',city:'Amsterdam',status:'Klant',lastAppt:'2025-01-09',noShows:0},
+  {id:7,name:'Fam. Meijer',email:'meijer@gmail.com',phone:'06-87901234',pc:'4811 CG',city:'Breda',status:'Lead',lastAppt:'2025-01-11',noShows:1},
+  {id:8,name:'Fam. De Boer',email:'deboer@hotmail.com',phone:'06-98012345',pc:'8011 MK',city:'Zwolle',status:'Klant',lastAppt:'2024-12-15',noShows:0},
+];
+
+function renderClientsPage() {
+  const tbody = document.getElementById('CLIENT_TBODY');
+  if (!tbody) return;
+  renderClientsTable(CLIENTS);
+}
+
+function renderClientsTable(clients) {
+  const tbody = document.getElementById('CLIENT_TBODY');
+  if (!tbody) return;
+  const STATUS_COLORS = { Klant:'var(--green)', Lead:'var(--blue)', Inactief:'var(--tx3)' };
+  tbody.innerHTML = clients.map(c => {
+    const statusColor = STATUS_COLORS[c.status] || 'var(--tx2)';
+    const appts = APPTS.filter(ap => ap.clientName && ap.clientName.includes(c.name.replace('Fam. ',''))).length;
+    return `<tr>
+      <td>
+        <div style="font-weight:700;font-size:13px">${c.name}</div>
+        <div style="font-size:11px;color:var(--tx3)">${c.email}</div>
+      </td>
+      <td style="font-size:12px">${c.pc} · ${c.city}</td>
+      <td>
+        <a href="https://app.hubspot.com/calling/?phoneNumber=${encodeURIComponent(c.phone)}" target="_blank"
+           style="background:#FF7A59;color:#fff;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;text-decoration:none">📞 ${c.phone}</a>
+      </td>
+      <td><span style="font-size:11px;font-weight:700;color:${statusColor}">● ${c.status}</span></td>
+      <td style="font-size:12px;color:var(--tx2)">${c.lastAppt}</td>
+      <td style="font-size:12px;font-weight:${c.noShows>0?'700':'400'};color:${c.noShows>1?'var(--red)':c.noShows>0?'var(--amber)':'var(--tx3)'}">${c.noShows}</td>
+      <td>
+        <div style="display:flex;gap:4px">
+          <button class="btn btn-ghost btn-sm" style="font-size:10px" onclick="openClientDetail(${c.id})">👁</button>
+          <button class="btn btn-primary btn-sm" style="font-size:10px" onclick="openFillSlotForClient('${c.name}','${c.pc}','${c.phone}','${c.email}','${c.city}')">+ Afspraak</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function filterClients(q = '') {
+  if (!q) { renderClientsTable(CLIENTS); return; }
+  renderClientsTable(CLIENTS.filter(c =>
+    c.name.toLowerCase().includes(q.toLowerCase()) ||
+    c.pc.includes(q) || c.city.toLowerCase().includes(q.toLowerCase()) ||
+    c.email.toLowerCase().includes(q.toLowerCase())
+  ));
+}
+
+function openClientDetail(id) {
+  const c = CLIENTS.find(cl => cl.id === id);
+  if (!c) return;
+  showModal(`<div class="modal-hdr">
+    <div class="modal-icon" style="background:#EDEDFD">🤝</div>
+    <div class="modal-title">${c.name}</div>
+    <button class="modal-x" onclick="closeModal()">×</button>
+  </div>
+  <div class="modal-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+      <div><div style="font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;margin-bottom:3px">E-mail</div><div style="font-size:13px">${c.email}</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;margin-bottom:3px">Telefoon</div>
+        <a href="https://app.hubspot.com/calling/?phoneNumber=${encodeURIComponent(c.phone)}" target="_blank" style="color:#FF7A59;font-weight:700;font-size:13px;text-decoration:none">📞 ${c.phone}</a>
+      </div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;margin-bottom:3px">Postcode / Stad</div><div style="font-size:13px">${c.pc} · ${c.city}</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;margin-bottom:3px">Status</div><div style="font-size:13px;font-weight:700">${c.status}</div></div>
+    </div>
+    <div style="background:#F7F8FC;border-radius:10px;padding:10px 12px;font-size:12px;color:var(--tx2);margin-bottom:10px">
+      <strong>Geen afspraken gevonden in HubSpot.</strong> Koppel HubSpot voor volledige gesprekshistorie.
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost btn-sm" onclick="closeModal()">Sluiten</button>
+    <button class="btn btn-primary btn-sm" onclick="closeModal();openFillSlotForClient('${c.name}','${c.pc}','${c.phone}','${c.email}','${c.city}')">+ Afspraak inplannen</button>
+  </div>`);
+}
+
+function openFillSlotForClient(name, pc, phone, email, city) {
+  // Vind dichtsbijzijnde winkel
+  const coords = pcCoords(pc);
+  const nearestStore = coords ? STORES.map(s=>({...s,dist:haversine(coords,s)})).sort((a,b)=>a.dist-b.dist)[0] : STORES[0];
+  const freeSlot = nearestStore ? getSlots(nearestStore.id, selKey()).find(sl => !sl.advId) : null;
+  if (!freeSlot) { toast('Geen vrije sloten bij dichtstbijzijnde vestiging','a'); return; }
+  selStoreId = nearestStore.id;
+  goPage(document.querySelector('[data-page=belteam]'));
+  setTimeout(() => {
+    showModal(`<div class="modal-hdr">
+      <div class="modal-icon" style="background:var(--blue-l)">📅</div>
+      <div class="modal-title">Afspraak — ${name}</div>
+      <button class="modal-x" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:#EDEDFD;border-radius:8px;padding:8px 10px;margin-bottom:12px;font-size:12px;color:#5B5EF5">
+        Dichtstbijzijnde vestiging: <strong>${nearestStore.name}</strong> · Slot: <strong>${SLOT_LABELS[freeSlot.idx]}</strong>
+      </div>
+      <div class="fgroup"><label class="flabel">Klant</label><input class="finput" id="FS_NAME" value="${name}"></div>
+      <div class="fgroup"><label class="flabel">Postcode</label><input class="finput" id="FS_PC" value="${pc}"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Annuleren</button>
+      <button class="btn btn-primary btn-sm" onclick="doFillSlot(${nearestStore.id},${freeSlot.idx})">Inplannen</button>
+    </div>`);
+  }, 300);
+}
+
+function openNewClientModal() {
+  showModal(`<div class="modal-hdr">
+    <div class="modal-icon" style="background:#EDEDFD">🤝</div>
+    <div class="modal-title">Nieuw contact</div>
+    <button class="modal-x" onclick="closeModal()">×</button>
+  </div>
+  <div class="modal-body">
+    <div class="frow">
+      <div class="fgroup"><label class="flabel">Naam</label><input class="finput" placeholder="Fam. Janssen"></div>
+      <div class="fgroup"><label class="flabel">Status</label>
+        <select class="fselect"><option>Lead</option><option>Klant</option></select>
+      </div>
+    </div>
+    <div class="fgroup"><label class="flabel">E-mail</label><input class="finput" type="email" placeholder="naam@email.nl"></div>
+    <div class="frow">
+      <div class="fgroup"><label class="flabel">Telefoon</label><input class="finput" placeholder="06-12345678"></div>
+      <div class="fgroup"><label class="flabel">Postcode</label><input class="finput" placeholder="3521 GK"></div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost btn-sm" onclick="closeModal()">Annuleren</button>
+    <button class="btn btn-primary btn-sm" onclick="closeModal();toast('Contact aangemaakt','g')">Opslaan</button>
+  </div>`);
+}
+
+// ══════════════════════════════════════════════
+//  INTEGRATIES PAGINA
+// ══════════════════════════════════════════════
+const INTEGRATIONS = [
+  {
+    cat: 'CRM', items: [
+      {id:'hubspot',name:'HubSpot',icon:'H',color:'#FF7A59',desc:'Contacten, deals en activiteiten synchroniseren',connected:true,badge:'Actief'},
+      {id:'salesforce',name:'Salesforce',icon:'S',color:'#00A1E0',desc:'Enterprise CRM koppeling via OAuth',connected:false},
+      {id:'pipedrive',name:'Pipedrive',icon:'P',color:'#272745',desc:'Pipeline en contacten synchroniseren',connected:false},
+      {id:'zoho',name:'Zoho CRM',icon:'Z',color:'#E42527',desc:'Bidirectionele contact- en dealsync',connected:false},
+    ]
+  },
+  {
+    cat: 'Agenda', items: [
+      {id:'google_cal',name:'Google Calendar',icon:'G',color:'#DB4437',desc:'Automatische beschikbaarheid en afspraken',connected:false},
+      {id:'outlook_cal',name:'Microsoft Outlook',icon:'O',color:'#0078D4',desc:'Agenda sync via Microsoft Graph API',connected:false},
+      {id:'apple_cal',name:'Apple Calendar',icon:'🍎',color:'#555',desc:'CalDAV koppeling voor iCloud-agenda',connected:false},
+    ]
+  },
+  {
+    cat: 'Communicatie', items: [
+      {id:'whatsapp',name:'WhatsApp Business',icon:'W',color:'#25D366',desc:'Bevestigingen en herinneringen via WhatsApp',connected:false},
+      {id:'gmail',name:'Gmail',icon:'@',color:'#EA4335',desc:'Afspraakbevestigingen per e-mail',connected:false},
+      {id:'sms',name:'SMS (Twilio)',icon:'S',color:'#F22F46',desc:'SMS-herinneringen 24u en 2u voor afspraak',connected:false},
+    ]
+  },
+  {
+    cat: 'Automatisering', items: [
+      {id:'zapier',name:'Zapier',icon:'Z',color:'#FF4A00',desc:'Verbind met 5000+ apps zonder code',connected:false},
+      {id:'make',name:'Make (Integromat)',icon:'M',color:'#6E1FFF',desc:'Visuele workflow-automatisering',connected:false},
+    ]
+  },
+  {
+    cat: 'AI', items: [
+      {id:'claude',name:'Claude (Anthropic)',icon:'A',color:'#5B5EF5',desc:'AI-planning inzichten en analyses',connected:true,badge:'Actief'},
+      {id:'openai',name:'OpenAI',icon:'O',color:'#412991',desc:'GPT-integratie voor aangepaste AI',connected:false},
+    ]
+  }
+];
+
+const INT_CONNECTED = new Set(['hubspot','claude']);
+
+function renderIntegraties() {
+  const grid = document.getElementById('INT_GRID');
+  if (!grid) return;
+
+  grid.innerHTML = INTEGRATIONS.map(cat => `
+    <div style="margin-bottom:24px">
+      <div style="font-size:11px;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px">${cat.cat}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">
+        ${cat.items.map(item => {
+          const connected = INT_CONNECTED.has(item.id);
+          return `<div style="background:#fff;border:1.5px solid ${connected?'var(--green)':'var(--bd)'};border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:all .2s" onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 4px 16px rgba(0,0,0,.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:36px;height:36px;background:${item.color};border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;flex-shrink:0">${item.icon}</div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:700">${item.name}</div>
+                ${connected?`<span style="font-size:10px;font-weight:700;color:var(--green)">● Actief</span>`:`<span style="font-size:10px;color:var(--tx3)">Niet gekoppeld</span>`}
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--tx2);line-height:1.5">${item.desc}</div>
+            <div style="margin-top:2px">
+              ${connected
+                ? `<button class="btn btn-ghost btn-sm" style="font-size:11px" onclick="disconnectIntegration('${item.id}')">Verbreken</button>
+                   <button class="btn btn-secondary btn-sm" style="font-size:11px;margin-left:4px" onclick="toast('Instellingen: ${item.name}','g')">⚙ Instellingen</button>`
+                : `<button class="btn btn-primary btn-sm" style="font-size:11px" onclick="connectIntegration('${item.id}','${item.name}')">+ Koppel nu</button>`
+              }
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function connectIntegration(id, name) {
+  INT_CONNECTED.add(id);
+  toast(`✓ ${name} gekoppeld`, 'g');
+  renderIntegraties();
+}
+
+function disconnectIntegration(id) {
+  INT_CONNECTED.delete(id);
+  toast(`Koppeling verbroken`, 'a');
+  renderIntegraties();
+}
+
+// ══════════════════════════════════════════════
+//  AUTOMATISERINGEN PAGINA
+// ══════════════════════════════════════════════
+const AUTOMATIONS = [
+  {id:1,name:'No-show → HubSpot taak',trigger:'Afspraak: No-show',action:'HubSpot: Taak aanmaken "Nabellen"',active:true,runs:47},
+  {id:2,name:'Herinnering 24u van tevoren',trigger:'24u voor afspraak',action:'SMS: Stuur herinnering aan klant',active:true,runs:312},
+  {id:3,name:'Bevestiging na boeking',trigger:'Nieuwe afspraak',action:'E-mail: Stuur bevestiging + .ics',active:true,runs:284},
+  {id:4,name:'Lead → afspraak in HubSpot',trigger:'Nieuwe afspraak aangemaakt',action:'HubSpot: Deal aanmaken / bijwerken',active:true,runs:284},
+  {id:5,name:'Voltooid → deal gesloten',trigger:'Afspraak: Voltooid',action:'HubSpot: Deal stage → "Gewonnen"',active:false,runs:0},
+  {id:6,name:'WhatsApp herinnering 2u',trigger:'2u voor afspraak',action:'WhatsApp: Stuur herinneringsbericht',active:false,runs:0},
+];
+
+function renderAutomatiseringen() {
+  const list = document.getElementById('AUTO_LIST');
+  if (!list) return;
+  list.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+      <div class="kpi-card"><div class="kpi-icon" style="background:#EDEDFD">⚡</div><div><div class="kpi-val kval-b">${AUTOMATIONS.filter(a=>a.active).length}</div><div class="kpi-lbl">Actieve flows</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon" style="background:#E6F7F3">✓</div><div><div class="kpi-val kval-g">${AUTOMATIONS.reduce((s,a)=>s+a.runs,0)}</div><div class="kpi-lbl">Uitgevoerd (totaal)</div></div></div>
+    </div>
+    <div class="card">
+      ${AUTOMATIONS.map(a => `
+        <div style="padding:14px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="width:38px;height:38px;background:${a.active?'#EDEDFD':'#F7F8FC'};border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">⚡</div>
+          <div style="flex:1;min-width:200px">
+            <div style="font-size:13px;font-weight:700;color:var(--tx)">${a.name}</div>
+            <div style="font-size:11px;color:var(--tx3);margin-top:2px">
+              <span style="background:#F7F8FC;border:1px solid var(--bd);border-radius:4px;padding:1px 6px">🔔 ${a.trigger}</span>
+              <span style="margin:0 4px;color:var(--tx3)">→</span>
+              <span style="background:#F7F8FC;border:1px solid var(--bd);border-radius:4px;padding:1px 6px">▶ ${a.action}</span>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--tx3);text-align:right;min-width:60px">${a.runs > 0 ? `${a.runs}× uitgevoerd` : 'Nog niet actief'}</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <!-- Toggle -->
+            <div onclick="toggleAutomation(${a.id})" style="width:38px;height:22px;border-radius:11px;background:${a.active?'var(--green)':'#E2E8F0'};cursor:pointer;position:relative;transition:background .2s;flex-shrink:0">
+              <div style="position:absolute;top:3px;left:${a.active?'19':'3'}px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)"></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="font-size:10px" onclick="toast('Editor: ${a.name}','g')">✏</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+}
+
+function toggleAutomation(id) {
+  const a = AUTOMATIONS.find(x => x.id === id);
+  if (!a) return;
+  a.active = !a.active;
+  toast(a.active ? `✓ ${a.name} geactiveerd` : `${a.name} gepauzeerd`, a.active?'g':'a');
+  renderAutomatiseringen();
+}
+
+function openNewAutomationModal() {
+  showModal(`<div class="modal-hdr">
+    <div class="modal-icon" style="background:#EDEDFD">⚡</div>
+    <div class="modal-title">Nieuwe automatisering</div>
+    <button class="modal-x" onclick="closeModal()">×</button>
+  </div>
+  <div class="modal-body">
+    <div class="fgroup"><label class="flabel">Naam</label><input class="finput" placeholder="bijv. No-show opvolging"></div>
+    <div class="fgroup"><label class="flabel">Trigger</label>
+      <select class="fselect">
+        <option>Nieuwe afspraak</option><option>Afspraak gewijzigd</option><option>No-show</option>
+        <option>Afspraak voltooid</option><option>24u voor afspraak</option><option>2u voor afspraak</option>
+      </select>
+    </div>
+    <div class="fgroup"><label class="flabel">Actie</label>
+      <select class="fselect">
+        <option>HubSpot: Deal aanmaken</option><option>HubSpot: Taak aanmaken</option>
+        <option>E-mail sturen</option><option>SMS sturen</option><option>WhatsApp sturen</option>
+      </select>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost btn-sm" onclick="closeModal()">Annuleren</button>
+    <button class="btn btn-primary btn-sm" onclick="closeModal();toast('Automatisering opgeslagen','g')">Opslaan</button>
+  </div>`);
+}
+
+// ══════════════════════════════════════════════
+//  PLEEVY — TOPBAR USER INDICATOR
+// ══════════════════════════════════════════════
+function renderPleevyTopbar() {
+  const tb = document.querySelector('.topbar');
+  if (!tb) return;
+  // Voeg gebruikersmenu toe als nog niet aanwezig
+  if (!document.getElementById('TB_USER_MENU')) {
+    const userDiv = document.createElement('div');
+    userDiv.id = 'TB_USER_MENU';
+    userDiv.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:pointer';
+    userDiv.innerHTML = `
+      <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#5B5EF5,#8183F4);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff">DG</div>
+      <div style="display:flex;flex-direction:column;line-height:1.2">
+        <span id="TB_USER" style="font-size:12px;font-weight:700;color:var(--tx)">Demo Gebruiker</span>
+        <span style="font-size:10px;color:var(--tx3)">${PLEEVY_ORG.name}</span>
+      </div>
+      <span style="font-size:10px;background:#EDEDFD;color:#5B5EF5;padding:1px 7px;border-radius:10px;font-weight:700">${PLEEVY_ORG.plan}</span>`;
+    userDiv.onclick = () => toast('Accountinstellingen komen binnenkort', 'g');
+    tb.appendChild(userDiv);
+  }
+}
+
+// Auto-login voor demo — in productie vervangen door echte auth check
+window.addEventListener('DOMContentLoaded', () => {
+  // Toon login pagina. Verwijder doLogin() hieronder voor echte login-vereiste.
+  doLogin();
+});
 </script>
 </body>
 </html>
